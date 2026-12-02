@@ -151,14 +151,17 @@ h2.o{color:var(--o)}
 .btn.sp{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);margin-top:12px}
 .btn.sp svg{color:#1DB954}
 .btn.mus{flex:none;width:56px;padding:0;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.btn.mus svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.btn.mus .eq{height:20px;gap:3px}
-.btn.mus .eq i{width:4px}
+.btn.mus svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn.mus .spk{fill:currentColor}
+.btn.mus .on,.btn.mus[aria-pressed="true"] .off{display:none}
+.btn.mus[aria-pressed="true"] .on{display:block}
 .btn.mus[aria-pressed="true"]{background:var(--o);color:#fff;box-shadow:none}
-.btn.mus[aria-pressed="true"] svg{display:none}
-.np{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));z-index:41;transform:translate(-50%,12px);opacity:0;pointer-events:none;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(28,28,30,.92);color:#fff;border-radius:999px;padding:10px 16px;font:600 15px/1.2 'Barlow';transition:opacity .25s,transform .25s}
+.btn.mus[aria-pressed="true"] .w1{animation:wave 1.2s ease-in-out infinite}
+.btn.mus[aria-pressed="true"] .w2{animation:wave 1.2s ease-in-out .3s infinite}
+@keyframes wave{0%,100%{opacity:.3}50%{opacity:1}}
+.np{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));z-index:41;transform:translate(-50%,12px);opacity:0;pointer-events:none;width:max-content;max-width:min(330px,calc(100vw - 32px));text-align:center;background:rgba(28,28,30,.92);color:#fff;border-radius:18px;padding:10px 16px;font:600 15px/1.3 'Barlow';transition:opacity .25s,transform .25s}
 .np.show{opacity:1;transform:translate(-50%,0)}
-@media (prefers-reduced-motion:reduce){.eq i{animation:none;transform:scaleY(.7)}.np{transition:none}}
+@media (prefers-reduced-motion:reduce){.eq i{animation:none;transform:scaleY(.7)}.np{transition:none}.btn.mus path{animation:none!important}}
 /* sections: contents list + sheet */
 .toc{padding:28px 18px 4px}
 .nl{list-style:none;margin:0;padding:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 22px rgba(20,30,60,.07),0 0 0 1px var(--line)}
@@ -312,7 +315,7 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
 
 <div class="bbar">
   <button class="btn menu" id="menuBtn" type="button" aria-haspopup="dialog" aria-controls="sheet" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.6" cy="6.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.6" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.6" cy="17.5" r="1.3" fill="currentColor" stroke="none"/></svg>Bölümler</button>
-  <button class="btn mus" id="musBtn" type="button" aria-pressed="false" aria-label="Seçim şarkısını çal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6.2l10.5-2v11.3"/><circle cx="6.6" cy="17.6" r="2.4"/><circle cx="17.1" cy="15.6" r="2.4"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <button class="btn mus" id="musBtn" type="button" aria-pressed="false" aria-label="Müziği aç"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.3h3.6l4.6-3.8v13l-4.6-3.8H3.5z"/><path d="m15.6 9.6 4.8 4.8m0-4.8-4.8 4.8"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.3h3.6l4.6-3.8v13l-4.6-3.8H3.5z"/><path class="w1" d="M15.2 9.1a4.2 4.2 0 0 1 0 5.8"/><path class="w2" d="M18 6.4a8 8 0 0 1 0 11.2"/></svg></button>
   <a class="btn wa" id="wa1" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.2-3.9 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.8 0-5.9 4.9-10.6 11-10.6s11 4.8 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.6-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7.2-.2.3-.4.5-.6.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>Paylaş</a>
 </div>
 <div class="np" id="np" role="status" aria-live="polite"></div>
@@ -381,8 +384,8 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
     });
   });
 
-  // the song: one <audio>, played from its card or the ♪ button. A video always takes over:
-  // the song pauses when a video starts and picks up again when the video is closed.
+  // the song: one <audio>, played from its card or the speaker button, and on by default.
+  // A video always takes over: the song pauses when a video starts and picks up again when it is closed.
   var song = document.getElementById('song'), musBtn = document.getElementById('musBtn'), songPlay = document.getElementById('songPlay');
   var seek = document.getElementById('songSeek'), songCur = document.getElementById('songCur'), np = document.getElementById('np');
   var resumeAfter = false, dragging = false, npT;
@@ -392,22 +395,25 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
     var on = !song.paused && !song.ended;
     document.body.classList.toggle('playing', on);
     musBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    musBtn.setAttribute('aria-label', on ? 'Şarkıyı durdur' : 'Seçim şarkısını çal');
+    musBtn.setAttribute('aria-label', on ? 'Müziği kapat' : 'Müziği aç');
     songPlay.classList.toggle('on', on);
     songPlay.setAttribute('aria-label', on ? 'Şarkıyı durdur' : 'Şarkıyı çal');
   }
-  function toast(t){ np.textContent = t; np.classList.add('show'); clearTimeout(npT); npT = setTimeout(function(){ np.classList.remove('show'); }, 2600); }
+  function toast(t, ms){ np.textContent = t; np.classList.add('show'); clearTimeout(npT); npT = setTimeout(function(){ np.classList.remove('show'); }, ms || 2600); }
   function playSong(){ var p = song.play(); if (p && p.catch) p.catch(sync); }
-  function toggleSong(){ resumeAfter = false; if (song.paused) playSong(); else song.pause(); }
+  function toggleSong(){ resumeAfter = false; disarm(); if (song.paused) { remember(false); playSong(); } else { remember(true); song.pause(); } }
   function pauseSongForVideo(){
     if (!song.paused) { resumeAfter = true; song.pause(); }
+    np.classList.remove('show');
     if ('mediaSession' in navigator) navigator.mediaSession.metadata = null;
   }
   function resumeSong(){ if (resumeAfter) { resumeAfter = false; playSong(); } }
   musBtn.addEventListener('click', toggleSong);
   songPlay.addEventListener('click', toggleSong);
   song.addEventListener('play', function(){
-    sync(); toast('♪ Emek inanç heyecan');
+    disarm(); sync();
+    if (autoStart) toast('♪ Şarkı çalıyor. Kapatmak için hoparlöre dokunun.', 4200); else toast('♪ Emek inanç heyecan');
+    autoStart = false;
     if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({
       title: 'Emek inanç heyecan', artist: 'Hedef Güzelyurt 2030',
       artwork: [{src: new URL('img/sarki_kapak.jpg', location.href).href, sizes: '512x512', type: 'image/jpeg'}]});
@@ -417,7 +423,30 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
   song.addEventListener('timeupdate', function(){ if (!dragging) { seek.value = song.currentTime; paint(); songCur.textContent = fmt(song.currentTime); } });
   seek.addEventListener('input', function(){ dragging = true; paint(); songCur.textContent = fmt(seek.value); });
   seek.addEventListener('change', function(){ dragging = false; song.currentTime = parseFloat(seek.value); });
-  document.querySelector('.btn.sp').addEventListener('click', function(){ resumeAfter = false; song.pause(); });
+  // leaving for WhatsApp, Spotify or the share sheet stops the music
+  document.querySelectorAll('.btn.sp, .btn.wa, #share').forEach(function(el){
+    el.addEventListener('click', function(){ resumeAfter = false; if (!song.paused) song.pause(); });
+  });
+
+  // on when you arrive: phones only allow sound once the visitor touches the page, so try at once and,
+  // if that is refused, start on the first tap (not on the music controls, not on links that leave the page,
+  // never while a video is open). Someone who switches it off is not played to again on this phone.
+  var armed = false, autoStart = false, TAPS = ['pointerup', 'touchend', 'click'];
+  function remember(off){ try { if (off) localStorage.setItem('songOff', '1'); else localStorage.removeItem('songOff'); } catch (e) {} }
+  function wantsQuiet(){ try { return localStorage.getItem('songOff') === '1'; } catch (e) { return false; } }
+  function disarm(){ if (armed) { armed = false; TAPS.forEach(function(t){ document.removeEventListener(t, firstTap, true); }); } }
+  function autoPlay(){
+    autoStart = true;
+    var p = song.play();
+    if (p && p.then) p.then(disarm, function(){ autoStart = false; sync(); });
+  }
+  function firstTap(e){
+    if (!armed || !song.paused) return;
+    if (dlg.open && media.querySelector('video')) return;
+    if (e.target.closest && e.target.closest('#musBtn, #songPlay, a[target="_blank"], a[download], #share')) return;
+    autoPlay();
+  }
+  if (!wantsQuiet()) { armed = true; TAPS.forEach(function(t){ document.addEventListener(t, firstTap, true); }); autoPlay(); }
 
   // sections: contents list, bottom sheet, "you are here"
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
