@@ -156,8 +156,8 @@ h2.o{color:var(--o)}
 .btn.mus .on,.btn.mus[aria-pressed="true"] .off{display:none}
 .btn.mus[aria-pressed="true"] .on{display:block}
 .btn.mus[aria-pressed="true"]{background:var(--o);color:#fff;box-shadow:none}
-.btn.mus[aria-pressed="true"] .w1{animation:wave 1.2s ease-in-out infinite}
-.btn.mus[aria-pressed="true"] .w2{animation:wave 1.2s ease-in-out .3s infinite}
+.btn.mus.live .w1{animation:wave 1.2s ease-in-out infinite}
+.btn.mus.live .w2{animation:wave 1.2s ease-in-out .3s infinite}
 @keyframes wave{0%,100%{opacity:.3}50%{opacity:1}}
 .np{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));z-index:41;transform:translate(-50%,12px);opacity:0;pointer-events:none;width:max-content;max-width:min(330px,calc(100vw - 32px));text-align:center;background:rgba(28,28,30,.92);color:#fff;border-radius:18px;padding:10px 16px;font:600 15px/1.3 'Barlow';transition:opacity .25s,transform .25s}
 .np.show{opacity:1;transform:translate(-50%,0)}
@@ -315,7 +315,7 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
 
 <div class="bbar">
   <button class="btn menu" id="menuBtn" type="button" aria-haspopup="dialog" aria-controls="sheet" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.6" cy="6.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.6" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.6" cy="17.5" r="1.3" fill="currentColor" stroke="none"/></svg>Bölümler</button>
-  <button class="btn mus" id="musBtn" type="button" aria-pressed="false" aria-label="Müziği aç"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.3h3.6l4.6-3.8v13l-4.6-3.8H3.5z"/><path d="m15.6 9.6 4.8 4.8m0-4.8-4.8 4.8"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.3h3.6l4.6-3.8v13l-4.6-3.8H3.5z"/><path class="w1" d="M15.2 9.1a4.2 4.2 0 0 1 0 5.8"/><path class="w2" d="M18 6.4a8 8 0 0 1 0 11.2"/></svg></button>
+  <button class="btn mus" id="musBtn" type="button" aria-pressed="true" aria-label="Müziği kapat"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.3h3.6l4.6-3.8v13l-4.6-3.8H3.5z"/><path d="m15.6 9.6 4.8 4.8m0-4.8-4.8 4.8"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3.5 9.3h3.6l4.6-3.8v13l-4.6-3.8H3.5z"/><path class="w1" d="M15.2 9.1a4.2 4.2 0 0 1 0 5.8"/><path class="w2" d="M18 6.4a8 8 0 0 1 0 11.2"/></svg></button>
   <a class="btn wa" id="wa1" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.2-3.9 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.8 0-5.9 4.9-10.6 11-10.6s11 4.8 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.6-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7.2-.2.3-.4.5-.6.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>Paylaş</a>
 </div>
 <div class="np" id="np" role="status" aria-live="polite"></div>
@@ -384,69 +384,72 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
     });
   });
 
-  // the song: one <audio>, played from its card or the speaker button, and on by default.
-  // A video always takes over: the song pauses when a video starts and picks up again when it is closed.
+  // the song: one <audio>, played from its card or the speaker button. Music is ON by default: the speaker
+  // shows that setting and the sound follows it. Phones only allow sound once the visitor touches the page,
+  // so it tries at once and otherwise starts on the first tap (not on the music controls, not on links that
+  // leave the page, never while a video is open). A video always takes over; the song picks up again when
+  // the video is closed. Someone who switches the music off is not played to again on this phone.
   var song = document.getElementById('song'), musBtn = document.getElementById('musBtn'), songPlay = document.getElementById('songPlay');
   var seek = document.getElementById('songSeek'), songCur = document.getElementById('songCur'), np = document.getElementById('np');
-  var resumeAfter = false, dragging = false, npT;
+  var TAPS = ['pointerup', 'touchend', 'click'];
+  var musicOn = !wantsQuiet(), armed = false, firstStart = true, resumeAfter = false, leftPage = false, dragging = false, npT;
+  function remember(off){ try { if (off) localStorage.setItem('songOff', '1'); else localStorage.removeItem('songOff'); } catch (e) {} }
+  function wantsQuiet(){ try { return localStorage.getItem('songOff') === '1'; } catch (e) { return false; } }
   function fmt(s){ s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
   function paint(){ seek.style.setProperty('--p', (seek.value / seek.max * 100) + '%'); }
   function sync(){
-    var on = !song.paused && !song.ended;
-    document.body.classList.toggle('playing', on);
-    musBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    musBtn.setAttribute('aria-label', on ? 'Müziği kapat' : 'Müziği aç');
-    songPlay.classList.toggle('on', on);
-    songPlay.setAttribute('aria-label', on ? 'Şarkıyı durdur' : 'Şarkıyı çal');
+    var playing = !song.paused && !song.ended;
+    document.body.classList.toggle('playing', playing);
+    musBtn.setAttribute('aria-pressed', musicOn ? 'true' : 'false');
+    musBtn.setAttribute('aria-label', musicOn ? 'Müziği kapat' : 'Müziği aç');
+    musBtn.classList.toggle('live', playing);
+    songPlay.classList.toggle('on', playing);
+    songPlay.setAttribute('aria-label', playing ? 'Şarkıyı durdur' : 'Şarkıyı çal');
   }
   function toast(t, ms){ np.textContent = t; np.classList.add('show'); clearTimeout(npT); npT = setTimeout(function(){ np.classList.remove('show'); }, ms || 2600); }
-  function playSong(){ var p = song.play(); if (p && p.catch) p.catch(sync); }
-  function toggleSong(){ resumeAfter = false; disarm(); if (song.paused) { remember(false); playSong(); } else { remember(true); song.pause(); } }
+  function arm(){ if (!armed && musicOn) { armed = true; TAPS.forEach(function(t){ document.addEventListener(t, firstTap, true); }); } }
+  function disarm(){ if (armed) { armed = false; TAPS.forEach(function(t){ document.removeEventListener(t, firstTap, true); }); } }
+  function playSong(){ var p = song.play(); if (p && p.then) p.then(disarm, function(){ sync(); arm(); }); }
+  function setMusic(on, keep){ musicOn = on; resumeAfter = false; if (keep !== false) remember(!on); if (on) playSong(); else { disarm(); song.pause(); } sync(); }
+  function firstTap(e){
+    if (!armed || !musicOn || !song.paused) return;
+    if (dlg.open && media.querySelector('video')) return;
+    if (e.target.closest && e.target.closest('#musBtn, #songPlay, a[target="_blank"], a[download], #share')) return;
+    playSong();
+  }
   function pauseSongForVideo(){
     if (!song.paused) { resumeAfter = true; song.pause(); }
     np.classList.remove('show');
     if ('mediaSession' in navigator) navigator.mediaSession.metadata = null;
   }
-  function resumeSong(){ if (resumeAfter) { resumeAfter = false; playSong(); } }
-  musBtn.addEventListener('click', toggleSong);
-  songPlay.addEventListener('click', toggleSong);
+  function resumeSong(){ if (resumeAfter) { resumeAfter = false; if (musicOn) playSong(); } }
+  musBtn.addEventListener('click', function(){ setMusic(!musicOn); });
+  songPlay.addEventListener('click', function(){ setMusic(song.paused); });
   song.addEventListener('play', function(){
+    if (song.paused) return;   // a video took over before the sound started
     disarm(); sync();
-    if (autoStart) toast('♪ Şarkı çalıyor. Kapatmak için hoparlöre dokunun.', 4200); else toast('♪ Emek inanç heyecan');
-    autoStart = false;
+    toast(firstStart ? '♪ Şarkı çalıyor. Kapatmak için hoparlöre dokunun.' : '♪ Emek inanç heyecan', firstStart ? 4200 : 2600);
+    firstStart = false;
     if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({
       title: 'Emek inanç heyecan', artist: 'Hedef Güzelyurt 2030',
       artwork: [{src: new URL('img/sarki_kapak.jpg', location.href).href, sizes: '512x512', type: 'image/jpeg'}]});
   });
   song.addEventListener('pause', sync);
-  song.addEventListener('ended', function(){ song.currentTime = 0; seek.value = 0; paint(); songCur.textContent = '0:00'; sync(); });
+  song.addEventListener('ended', function(){ musicOn = false; song.currentTime = 0; seek.value = 0; paint(); songCur.textContent = '0:00'; sync(); });
   song.addEventListener('timeupdate', function(){ if (!dragging) { seek.value = song.currentTime; paint(); songCur.textContent = fmt(song.currentTime); } });
   seek.addEventListener('input', function(){ dragging = true; paint(); songCur.textContent = fmt(seek.value); });
   seek.addEventListener('change', function(){ dragging = false; song.currentTime = parseFloat(seek.value); });
-  // leaving for WhatsApp, Spotify or the share sheet stops the music
-  document.querySelectorAll('.btn.sp, .btn.wa, #share').forEach(function(el){
-    el.addEventListener('click', function(){ resumeAfter = false; if (!song.paused) song.pause(); });
+  // going to Spotify switches our player off (they will hear it there); WhatsApp or the share sheet only
+  // pauses it, and it carries on when the visitor comes back
+  document.querySelector('.btn.sp').addEventListener('click', function(){ setMusic(false, false); });
+  document.querySelectorAll('.btn.wa, #share').forEach(function(el){
+    el.addEventListener('click', function(){ if (!song.paused) { resumeAfter = false; song.pause(); leftPage = true; } });
   });
-
-  // on when you arrive: phones only allow sound once the visitor touches the page, so try at once and,
-  // if that is refused, start on the first tap (not on the music controls, not on links that leave the page,
-  // never while a video is open). Someone who switches it off is not played to again on this phone.
-  var armed = false, autoStart = false, TAPS = ['pointerup', 'touchend', 'click'];
-  function remember(off){ try { if (off) localStorage.setItem('songOff', '1'); else localStorage.removeItem('songOff'); } catch (e) {} }
-  function wantsQuiet(){ try { return localStorage.getItem('songOff') === '1'; } catch (e) { return false; } }
-  function disarm(){ if (armed) { armed = false; TAPS.forEach(function(t){ document.removeEventListener(t, firstTap, true); }); } }
-  function autoPlay(){
-    autoStart = true;
-    var p = song.play();
-    if (p && p.then) p.then(disarm, function(){ autoStart = false; sync(); });
-  }
-  function firstTap(e){
-    if (!armed || !song.paused) return;
-    if (dlg.open && media.querySelector('video')) return;
-    if (e.target.closest && e.target.closest('#musBtn, #songPlay, a[target="_blank"], a[download], #share')) return;
-    autoPlay();
-  }
-  if (!wantsQuiet()) { armed = true; TAPS.forEach(function(t){ document.addEventListener(t, firstTap, true); }); autoPlay(); }
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'visible' && leftPage) { leftPage = false; if (musicOn && song.paused) playSong(); }
+  });
+  sync();
+  if (musicOn) { arm(); playSong(); }
 
   // sections: contents list, bottom sheet, "you are here"
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
