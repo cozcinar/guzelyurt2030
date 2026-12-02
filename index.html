@@ -418,7 +418,7 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
     playSong();
   }
   function pauseSongForVideo(){
-    if (!song.paused) { resumeAfter = true; song.pause(); }
+    if (!song.paused) { resumeAfter = true; if (song.currentTime < 1.5) firstStart = true; song.pause(); }
     np.classList.remove('show');
     if ('mediaSession' in navigator) navigator.mediaSession.metadata = null;
   }
