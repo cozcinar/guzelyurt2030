@@ -1,0 +1,38 @@
+{
+  "id": "./",
+  "name": "Mahmut ÖZÇINAR · Hedef Güzelyurt 2030",
+  "short_name": "Özçınar 2030",
+  "description": "2030 vizyonu, projeler, videolar ve belediye meclis üyesi adayları. Seçim günü 6 Aralık 2026.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./?kaynak=uygulama",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F35E19",
+  "theme_color": "#F35E19",
+  "categories": [
+    "news",
+    "politics"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -6,6 +6,13 @@
 <title>Mahmut ÖZÇINAR · Hedef Güzelyurt 2030</title>
 <meta name="description" content="Mahmut ÖZÇINAR, Güzelyurt Belediye Başkan Adayı. 2030 vizyonu, tamamlanan ve devam eden projeler, belediye meclis üyesi adayları. Seçim: 6 Aralık 2026.">
 <meta name="theme-color" content="#F35E19">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Özçınar 2030">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>(function(d){d.classList.add('js');try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)d.classList.add('app')}catch(e){}})(document.documentElement)</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mahmut ÖZÇINAR · Hedef Güzelyurt 2030">
 <meta property="og:description" content="2030 vizyonu, projeler, videolar ve belediye meclis üyesi adaylarımız tek sayfada. 6 Aralık 2026.">
@@ -17,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://cozcinar.github.io/guzelyurt2030/og.jpg">
 <link rel="canonical" href="https://cozcinar.github.io/guzelyurt2030/">
-<link rel="icon" href="img/ubp_turuncu.png">
+<link rel="icon" href="icons/icon-64.png" sizes="64x64">
 <link rel="stylesheet" href="fonts.css">
 <style>
 :root{--o:#F35E19;--o2:#EF4A23;--navy:#183C6C;--ink:#231F20;--grey:#A7A5A6;--bg:#F2F3F5;--line:rgba(0,0,0,.08);--safe-b:env(safe-area-inset-bottom,0px)}
@@ -218,23 +225,70 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
 .top .nm b,.top .nm span{white-space:nowrap}
 @media (max-width:380px){.top .nm b{font-size:18px}.top .nm span{font-size:11.5px}.top .dt{font-size:12.5px;padding:5px 9px}.strip b{font-size:19px}.strip span{font-size:13.5px}}
 @media (max-width:350px){.top .dt{display:none}}
+/* —— app, motion, candidate links —— */
+.top .prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.9);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.top{transition:box-shadow .3s}
+.top img,.top .nm b,.top .nm span{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s ease}
+.top.compact{box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.top.compact img{transform:scale(.8)}
+.top.compact .nm b{transform:translateY(8px)}
+.top.compact .nm span{opacity:0;transform:translateY(-5px)}
+.hero{overflow:hidden}
+.js .hero img{animation:settle 1.6s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes settle{from{scale:1.07;opacity:.55}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 18px 0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 22px rgba(20,30,60,.07),0 0 0 1px var(--line)}
+.st{display:flex;flex-direction:column;align-items:center;padding:15px 4px 14px;color:var(--ink);text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}
+.st+.st{border-left:1px solid var(--line)}
+.st:active{background:#EEF0F3}
+.st b{font:800 46px/1 'Barlow Semi Condensed';color:var(--o);font-variant-numeric:tabular-nums}
+.st span{margin-top:7px;font:600 13.5px/1.2 'Barlow';color:#5d6068}
+.toc{padding-top:24px}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+dialog[open]::backdrop{animation:bdIn .3s ease}
+@keyframes bdIn{from{opacity:0}}
+.app .inst-list,.installed .inst-list,.app li.inst,.installed li.inst{display:none}
+.nl a[data-act] .ni{background:#E3EAF4;color:var(--navy)}
+.ihelp{display:flex;flex-direction:column;align-items:center;gap:14px;padding:4px 4px 8px;text-align:center}
+.ihelp img{width:76px;height:76px;border-radius:18px;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.ihelp p{margin:0;font:500 16px/1.4 'Barlow';color:#4a4d54}
+.ihelp ol{margin:4px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px;width:100%;text-align:left}
+.ihelp li{counter-increment:s;display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px 14px;font:600 16px/1.35 'Barlow';box-shadow:0 0 0 1px var(--line)}
+.ihelp li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font:800 15px/1 'Barlow Semi Condensed'}
+.ihelp li svg{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.splash{display:none}
+.app .splash{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:20px;background:var(--o);color:#fff;transition:opacity .5s ease,visibility .5s}
+.app .splash img{width:132px;height:132px}
+.app .splash b{font:800 25px/1 'Barlow Semi Condensed';letter-spacing:.08em}
+.splash.gone{opacity:0;visibility:hidden}
+.cph{position:relative}
+.cshare{position:absolute;right:8px;top:8px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:var(--navy);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18);line-height:0}
+.cshare svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cand{scroll-margin-top:80px}
+.cand.hl{animation:hl 1.2s ease-in-out 2}
+@keyframes hl{0%,100%{box-shadow:0 4px 14px rgba(20,30,60,.08),0 0 0 0 rgba(243,94,25,0)}50%{box-shadow:0 4px 14px rgba(20,30,60,.08),0 0 0 5px rgba(243,94,25,.9)}}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.js .hero img{animation:none}.top img,.top .nm b,.top .nm span{transition:none}dialog[open]::backdrop{animation:none}.cand.hl{animation:none;box-shadow:0 0 0 4px rgba(243,94,25,.9)}.splash{transition:none}}
 </style>
 </head>
 <body>
+<div class="splash" aria-hidden="true"><img src="icons/icon-512.png" alt="" loading="lazy"><b>HEDEF GÜZELYURT 2030</b></div>
 <div class="wrap">
 <header class="top">
   <a class="home" href="#" aria-label="Başa dön: Mahmut ÖZÇINAR, Güzelyurt Belediye Başkan Adayı"><img src="img/ubp_turuncu.png" alt="">
   <span class="nm"><b>Mahmut ÖZÇINAR</b><span>Güzelyurt Belediye Başkan Adayı</span></span></a>
   <div class="dt">6 ARALIK</div>
+  <i class="prog" aria-hidden="true"></i>
 </header>
 <main>
 <h1 class="sr">Mahmut ÖZÇINAR, Güzelyurt Belediye Başkan Adayı: Hedef Güzelyurt 2030</h1>
 <div class="hero"><img src="img/kapak.jpg" width="1100" height="1028" alt="Mahmut ÖZÇINAR, Güzelyurt Belediye Başkan Adayı. Hedef Güzelyurt 2030." fetchpriority="high"></div>
 <div class="strip"><b>HEDEF <em>Güzelyurt</em> 2030</b><span>Seçim günü<br>6 Aralık 2026 Pazar</span></div>
+<div class="stats" aria-label="Rakamlarla"><a class="st" href="#tamamlanan" data-sec="tamamlanan"><b data-n="16">16</b><span>tamamlanan<br>proje</span></a><a class="st" href="#devam" data-sec="devam"><b data-n="8">8</b><span>devam eden<br>proje</span></a><a class="st" href="#adaylar" data-sec="adaylar"><b data-n="14">14</b><span>meclis üyesi<br>adayı</span></a></div>
 
 <nav class="toc" aria-label="Bölümler">
   <p class="kick">Bölümler</p>
   <ul class="nl"><li><a href="#mektup" data-sec="mektup"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m3.8 7.2 8.2 6 8.2-6"/></svg></span><span class="nt"><span class="nx"><b>Mektup</b><i>Güzelyurt halkına</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li><li><a href="#vizyon" data-sec="vizyon"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="nt"><span class="nx"><b>2030 Vizyonu</b><i>10 başlık</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li><li><a href="#tamamlanan" data-sec="tamamlanan"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.2"/></svg></span><span class="nt"><span class="nx"><b>Tamamlanan projeler</b><i>16 proje</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li><li><a href="#devam" data-sec="devam"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20.5V4"/><path d="M4 20.5h7"/><path d="M3 7.5h18"/><path d="M7 4 3 7.5M7 4l9 3.5"/><path d="M18 7.5V12"/><path d="M16.5 12h3v2.6h-3z"/></svg></span><span class="nt"><span class="nx"><b>Devam eden projeler</b><i>8 proje</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li><li><a href="#adaylar" data-sec="adaylar"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.4-3.2 2.7-5.2 5.5-5.2s5.1 2 5.5 5.2"/><circle cx="16.8" cy="9.3" r="2.6"/><path d="M15.6 14.6c2.6-.3 4.6 1.4 5 4.4"/></svg></span><span class="nt"><span class="nx"><b>Meclis üyesi adayları</b><i>14 aday</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li><li><a href="#sarki" data-sec="sarki"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6.2l10.5-2v11.3"/><circle cx="6.6" cy="17.6" r="2.4"/><circle cx="17.1" cy="15.6" r="2.4"/></svg></span><span class="nt"><span class="nx"><b>Seçim şarkımız</b><i>Emek inanç heyecan</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li></ul>
+  <ul class="nl inst-list"><li class="inst"><a href="#" data-act="install" role="button"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M12 7v6.5"/><path d="m9.3 10.8 2.7 2.7 2.7-2.7"/><path d="M10.5 18.3h3"/></svg></span><span class="nt"><span class="nx"><b>Uygulama olarak ekle</b><i>Ana ekrana ekleyin, internetsiz de açılsın</i></span></span></a></li></ul>
 </nav>
 
 <div class="endorse"><img src="img/unal_ustel.jpg" width="1100" height="1028" loading="lazy" alt="Hayatı kolaylaştıran projelerle: Dünden güçlü, yarına hazır belediyeler. Ünal Üstel, UBP Genel Başkanı ve Başbakan."></div>
@@ -282,7 +336,7 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
   <h2>Meclis Üyesi Adaylarımız</h2>
   <div class="mayor"><img src="img/meclis_mahmut.webp" width="720" height="779" alt="Mahmut ÖZÇINAR" loading="lazy">
     <div class="nameband"><b>Mahmut ÖZÇINAR</b><span>GÜZELYURT BELEDİYE BAŞKAN ADAYI</span></div></div>
-  <div class="cands"><article class="cand"><div class="cph"><img src="img/aday_01.jpg" width="480" height="603" alt="Hasret Münevver MAVİDENİZ" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">1</span><span class="cname"><b>Hasret Münevver <em>MAVİDENİZ</em></b><i>Kaymakamlık Personeli</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_02.jpg" width="480" height="603" alt="Emre SAĞANAK" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">2</span><span class="cname"><b>Emre <em>SAĞANAK</em></b><i>İş İnsanı</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_03.jpg" width="480" height="603" alt="Cemal İNECİ" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">3</span><span class="cname"><b>Cemal <em>İNECİ</em></b><i>LAÜ Personeli</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_04.jpg" width="480" height="603" alt="Kemal SAYGILI" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">4</span><span class="cname"><b>Kemal <em>SAYGILI</em></b><i>İşletme Müdürü</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_05.jpg" width="480" height="603" alt="Münüse ÖZKUL" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">5</span><span class="cname"><b>Münüse <em>ÖZKUL</em></b><i>Ev Hanımı</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_06.jpg" width="480" height="603" alt="İbrahim ÇERKEZ" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">6</span><span class="cname"><b>İbrahim <em>ÇERKEZ</em></b><i>İş İnsanı</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_07.jpg" width="480" height="603" alt="Nahit KAMER" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">7</span><span class="cname"><b>Nahit <em>KAMER</em></b><i>Mimar</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_08.jpg" width="480" height="603" alt="Hasan KALKANLI" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">8</span><span class="cname"><b>Hasan <em>KALKANLI</em></b><i>İş İnsanı</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_09.jpg" width="480" height="603" alt="Salih SALDAM" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">9</span><span class="cname"><b>Salih <em>SALDAM</em></b><i>İş İnsanı</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_10.jpg" width="480" height="603" alt="Leman BEYKAN" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">10</span><span class="cname"><b>Leman <em>BEYKAN</em></b><i>Kimyager</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_11.jpg" width="480" height="603" alt="Birsel ÖKMEN" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">11</span><span class="cname"><b>Birsel <em>ÖKMEN</em></b><i>Avukat</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_12.jpg" width="480" height="603" alt="Hamza AKKARGILI" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">12</span><span class="cname"><b>Hamza <em>AKKARGILI</em></b><i>KIB-TEK Personeli</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_13.jpg" width="480" height="603" alt="Yağmur SÖNMEZAY" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">13</span><span class="cname"><b>Yağmur <em>SÖNMEZAY</em></b><i>Ev Hanımı</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_14.jpg" width="480" height="603" alt="Buğra SADIK" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">14</span><span class="cname"><b>Buğra <em>SADIK</em></b><i>İş İnsanı</i></span></div></article></div>
+  <div class="cands"><article class="cand" id="aday-1"><div class="cph"><img src="img/aday_01.jpg" width="480" height="603" alt="Hasret Münevver MAVİDENİZ" loading="lazy" decoding="async"><button class="cshare" type="button" data-slug="hasret-munevver-mavideniz" data-name="Hasret Münevver MAVİDENİZ" aria-label="Hasret Münevver MAVİDENİZ: bağlantıyı paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></button></div><div class="cbar"><span class="cnum">1</span><span class="cname"><b>Hasret Münevver <em>MAVİDENİZ</em></b><i>Kaymakamlık Personeli</i></span></div></article><article class="cand" id="aday-2"><div class="cph"><img src="img/aday_02.jpg" width="480" height="603" alt="Emre SAĞANAK" loading="lazy" decoding="async"><button class="cshare" type="button" data-slug="emre-saganak" data-name="Emre SAĞANAK" aria-label="Emre SAĞANAK: bağlantıyı paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></button></div><div class="cbar"><span class="cnum">2</span><span class="cname"><b>Emre <em>SAĞANAK</em></b><i>İş İnsanı</i></span></div></article><article class="cand" id="aday-3"><div class="cph"><img src="img/aday_03.jpg" width="480" height="603" alt="Cemal İNECİ" loading="lazy" decoding="async"><button class="cshare" type="button" data-slug="cemal-ineci" data-name="Cemal İNECİ" aria-label="Cemal İNECİ: bağlantıyı paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></button></div><div class="cbar"><span class="cnum">3</span><span class="cname"><b>Cemal <em>İNECİ</em></b><i>LAÜ Personeli</i></span></div></article><article class="cand" id="aday-4"><div class="cph"><img src="img/aday_04.jpg" width="480" height="603" alt="Kemal SAYGILI" loading="lazy" decoding="async"><button class="cshare" type="button" data-slug="kemal-saygili" data-name="Kemal SAYGILI" aria-label="Kemal SAYGILI: bağlantıyı paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></button></div><div class="cbar"><span class="cnum">4</span><span class="cname"><b>Kemal <em>SAYGILI</em></b><i>İşletme Müdürü</i></span></div></article><article class="cand" id="aday-5"><div class="cph"><img src="img/aday_05.jpg" width="480" height="603" alt="Münüse ÖZKUL" loading="lazy" decoding="async"><button class="cshare" type="button" data-slug="munuse-ozkul" data-name="Münüse ÖZKUL" aria-label="Münüse ÖZKUL: bağlantıyı paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></button></div><div class="cbar"><span class="cnum">5</span><span class="cname"><b>Münüse <em>ÖZKUL</em></b><i>Ev Hanımı</i></span></div></article><article class="cand" id="aday-6"><div class="cph"><img src="img/aday_06.jpg" width="480" height="603" alt="İbrahim ÇERKEZ" loading="lazy" decoding="async"><button class="cshare" type="button" data-slug="ibrahim-cerkez" data-name="İbrahim ÇERKEZ" aria-label="İbrahim ÇERKEZ: bağlantıyı paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></button></div><div class="cbar"><span class="cnum">6</span><span class="cname"><b>İbrahim <em>ÇERKEZ</em></b><i>İş İnsanı</i></span></div></article><article class="cand" id="aday-7"><div class="cph"><img src="img/aday_07.jpg" width="480" height="603" alt="Nahit KAMER" loading="lazy" decoding="async"><button class="cshare" type="button" data-slug="nahit-kamer" data-name="Nahit KAMER" aria-label="Nahit KAMER: bağlantıyı paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></button></div><div class="cbar"><span class="cnum">7</span><span class="cname"><b>Nahit <em>KAMER</em></b><i>Mimar</i></span></div></article><article class="cand" id="aday-8"><div class="cph"><img src="img/aday_08.jpg" width="480" height="603" alt="Hasan KALKANLI" loading="lazy" decoding="async"><button class="cshare" type="button" data-slug="hasan-kalkanli" data-name="Hasan KALKANLI" aria-label="Hasan KALKANLI: bağlantıyı paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></button></div><div class="cbar"><span class="cnum">8</span><span class="cname"><b>Hasan <em>KALKANLI</em></b><i>İş İnsanı</i></span></div></article><article class="cand" id="aday-9"><div class="cph"><img src="img/aday_09.jpg" width="480" height="603" alt="Salih SALDAM" loading="lazy" decoding="async"><button class="cshare" type="button" data-slug="salih-saldam" data-name="Salih SALDAM" aria-label="Salih SALDAM: bağlantıyı paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></button></div><div class="cbar"><span class="cnum">9</span><span class="cname"><b>Salih <em>SALDAM</em></b><i>İş İnsanı</i></span></div></article><article class="cand" id="aday-10"><div class="cph"><img src="img/aday_10.jpg" width="480" height="603" alt="Leman BEYKAN" loading="lazy" decoding="async"><button class="cshare" type="button" data-slug="leman-beykan" data-name="Leman BEYKAN" aria-label="Leman BEYKAN: bağlantıyı paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></button></div><div class="cbar"><span class="cnum">10</span><span class="cname"><b>Leman <em>BEYKAN</em></b><i>Kimyager</i></span></div></article><article class="cand" id="aday-11"><div class="cph"><img src="img/aday_11.jpg" width="480" height="603" alt="Birsel ÖKMEN" loading="lazy" decoding="async"><button class="cshare" type="button" data-slug="birsel-okmen" data-name="Birsel ÖKMEN" aria-label="Birsel ÖKMEN: bağlantıyı paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></button></div><div class="cbar"><span class="cnum">11</span><span class="cname"><b>Birsel <em>ÖKMEN</em></b><i>Avukat</i></span></div></article><article class="cand" id="aday-12"><div class="cph"><img src="img/aday_12.jpg" width="480" height="603" alt="Hamza AKKARGILI" loading="lazy" decoding="async"><button class="cshare" type="button" data-slug="hamza-akkargili" data-name="Hamza AKKARGILI" aria-label="Hamza AKKARGILI: bağlantıyı paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></button></div><div class="cbar"><span class="cnum">12</span><span class="cname"><b>Hamza <em>AKKARGILI</em></b><i>KIB-TEK Personeli</i></span></div></article><article class="cand" id="aday-13"><div class="cph"><img src="img/aday_13.jpg" width="480" height="603" alt="Yağmur SÖNMEZAY" loading="lazy" decoding="async"><button class="cshare" type="button" data-slug="yagmur-sonmezay" data-name="Yağmur SÖNMEZAY" aria-label="Yağmur SÖNMEZAY: bağlantıyı paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></button></div><div class="cbar"><span class="cnum">13</span><span class="cname"><b>Yağmur <em>SÖNMEZAY</em></b><i>Ev Hanımı</i></span></div></article><article class="cand" id="aday-14"><div class="cph"><img src="img/aday_14.jpg" width="480" height="603" alt="Buğra SADIK" loading="lazy" decoding="async"><button class="cshare" type="button" data-slug="bugra-sadik" data-name="Buğra SADIK" aria-label="Buğra SADIK: bağlantıyı paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></button></div><div class="cbar"><span class="cnum">14</span><span class="cname"><b>Buğra <em>SADIK</em></b><i>İş İnsanı</i></span></div></article></div>
 </section>
 
 <section id="sarki">
@@ -324,7 +378,14 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
   <div class="shin">
     <div class="shd"><b id="sheetT">Bölümler</b><button class="sx" type="button">Kapat</button></div>
     <ul class="nl"><li><a href="#mektup" data-sec="mektup"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m3.8 7.2 8.2 6 8.2-6"/></svg></span><span class="nt"><span class="nx"><b>Mektup</b><i>Güzelyurt halkına</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li><li><a href="#vizyon" data-sec="vizyon"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="nt"><span class="nx"><b>2030 Vizyonu</b><i>10 başlık</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li><li><a href="#tamamlanan" data-sec="tamamlanan"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.2"/></svg></span><span class="nt"><span class="nx"><b>Tamamlanan projeler</b><i>16 proje</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li><li><a href="#devam" data-sec="devam"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20.5V4"/><path d="M4 20.5h7"/><path d="M3 7.5h18"/><path d="M7 4 3 7.5M7 4l9 3.5"/><path d="M18 7.5V12"/><path d="M16.5 12h3v2.6h-3z"/></svg></span><span class="nt"><span class="nx"><b>Devam eden projeler</b><i>8 proje</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li><li><a href="#adaylar" data-sec="adaylar"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.4-3.2 2.7-5.2 5.5-5.2s5.1 2 5.5 5.2"/><circle cx="16.8" cy="9.3" r="2.6"/><path d="M15.6 14.6c2.6-.3 4.6 1.4 5 4.4"/></svg></span><span class="nt"><span class="nx"><b>Meclis üyesi adayları</b><i>14 aday</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li><li><a href="#sarki" data-sec="sarki"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6.2l10.5-2v11.3"/><circle cx="6.6" cy="17.6" r="2.4"/><circle cx="17.1" cy="15.6" r="2.4"/></svg></span><span class="nt"><span class="nx"><b>Seçim şarkımız</b><i>Emek inanç heyecan</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li></ul>
-    <ul class="nl"><li><a href="Mahmut_Ozcinar_Brosur_2026.pdf" download><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10.2 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></span><span class="nt"><span class="nx"><b>Broşürü indir</b><i>PDF · 3,5 MB</i></span></span></a></li></ul>
+    <ul class="nl"><li class="inst"><a href="#" data-act="install" role="button"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M12 7v6.5"/><path d="m9.3 10.8 2.7 2.7 2.7-2.7"/><path d="M10.5 18.3h3"/></svg></span><span class="nt"><span class="nx"><b>Uygulama olarak ekle</b><i>Ana ekrana ekleyin, internetsiz de açılsın</i></span></span></a></li><li><a href="Mahmut_Ozcinar_Brosur_2026.pdf" download><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10.2 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></span><span class="nt"><span class="nx"><b>Broşürü indir</b><i>PDF · 3,5 MB</i></span></span></a></li></ul>
+  </div>
+</dialog>
+
+<dialog id="ihelp" class="sheet" aria-labelledby="ihelpT">
+  <div class="shin">
+    <div class="shd"><b id="ihelpT">Ana ekrana ekle</b><button class="sx" type="button">Kapat</button></div>
+    <div class="ihelp"><img src="icons/icon-192.png" width="76" height="76" alt="" loading="lazy"><p id="ihelpP"></p><ol id="ihelpL"></ol></div>
   </div>
 </dialog>
 
@@ -346,30 +407,44 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
   ['wa1','wa2'].forEach(function(id){ var a=document.getElementById(id); if(a) a.href = wa; });
   var sh = document.getElementById('share');
   sh.addEventListener('click', function(){
-    if (navigator.share) { navigator.share({title: document.title, text: SHARE, url: url}).catch(function(){}); }
+    if (navigator.share) { holdMusic(navigator.share({title: document.title, text: SHARE, url: url})).catch(function(){}); }
     else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function(){ sh.textContent = 'Bağlantı kopyalandı'; }); }
     else { prompt('Bağlantı:', url); }
   });
 
   var dlg = document.getElementById('dlg'), media = document.getElementById('media'), cap = document.getElementById('cap');
   function esc(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
-  function openDlg(){ if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); }
+  function openDlg(from){   // the photo or video grows out of what was tapped
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+    if (reduce || !from || !dlg.animate) return;
+    var box = dlg.querySelector('.dlg'), a = from.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (!a.width || !b.width) return;
+    box.animate([{transformOrigin: '0 0', transform: 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px) scale(' + (a.width / b.width) + ')', opacity: .35},
+                 {transformOrigin: '0 0', transform: 'none', opacity: 1}], {duration: 420, easing: 'cubic-bezier(.2,.9,.25,1)'});
+  }
   function stop(){ var v = media.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } }
-  function closeDlg(){ stop(); if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); resumeSong(); }
+  function shut(){ if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  function closeDlg(){
+    stop(); resumeSong();
+    if (!dlg.open) return;
+    var box = dlg.querySelector('.dlg');
+    if (reduce || !box.animate) return shut();
+    box.animate([{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'scale(.97)'}], {duration: 170, easing: 'ease-in'}).onfinish = function(){ if (dlg.open) shut(); };
+  }
   dlg.querySelector('.x').addEventListener('click', closeDlg);
   dlg.addEventListener('click', function(e){ if (e.target === dlg) closeDlg(); });
   dlg.addEventListener('close', function(){ stop(); resumeSong(); });
 
-  function playVideo(id, title){
+  function playVideo(id, title, from){
     stop();
     pauseSongForVideo();
     media.innerHTML = '<video controls playsinline autoplay preload="metadata" poster="video/' + id + '.jpg" src="video/' + id + '.mp4"></video>';
     media.querySelector('video').addEventListener('play', pauseSongForVideo);
     cap.innerHTML = (title ? '<b>' + esc(title) + '</b>' : '') + '<i>' + esc(VIDEOS[id] || '') + '</i>';
-    if (!dlg.open) openDlg();
+    if (!dlg.open) openDlg(from);
   }
   document.querySelectorAll('.vbtn[data-video]').forEach(function(b){
-    b.addEventListener('click', function(){ playVideo(b.dataset.video, ''); });
+    b.addEventListener('click', function(){ playVideo(b.dataset.video, '', b); });
   });
   document.querySelectorAll('.tile').forEach(function(t){
     t.addEventListener('click', function(){
@@ -380,7 +455,7 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
       cap.innerHTML = h;
       var vb = cap.querySelector('[data-v]');
       if (vb) vb.addEventListener('click', function(){ playVideo(d.video, d.title); });
-      openDlg();
+      openDlg(t.querySelector('.ph') || t);
     });
   });
 
@@ -414,7 +489,7 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
   function firstTap(e){
     if (!armed || !musicOn || !song.paused) return;
     if (dlg.open && media.querySelector('video')) return;
-    if (e.target.closest && e.target.closest('#musBtn, #songPlay, a[target="_blank"], a[download], #share')) return;
+    if (e.target.closest && e.target.closest('#musBtn, #songPlay, a[target="_blank"], a[download], #share, .cshare, a[data-act]')) return;
     playSong();
   }
   function pauseSongForVideo(){
@@ -442,7 +517,14 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
   // going to Spotify switches our player off (they will hear it there); WhatsApp or the share sheet only
   // pauses it, and it carries on when the visitor comes back
   document.querySelector('.btn.sp').addEventListener('click', function(){ setMusic(false, false); });
-  document.querySelectorAll('.btn.wa, #share').forEach(function(el){
+  function holdMusic(p){   // the phone's share menu: music waits, then carries on
+    if (song.paused || !p || !p.then) return p;
+    song.pause();
+    var back = function(){ if (musicOn && song.paused) playSong(); };
+    p.then(back, back);
+    return p;
+  }
+  document.querySelectorAll('.btn.wa').forEach(function(el){
     el.addEventListener('click', function(){ if (!song.paused) { resumeAfter = false; song.pause(); leftPage = true; } });
   });
   document.addEventListener('visibilitychange', function(){
@@ -460,14 +542,17 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
   menuBtn.addEventListener('click', openSheet);
   sheet.querySelector('.sx').addEventListener('click', closeSheet);
   sheet.addEventListener('click', function(e){ if (e.target === sheet) closeSheet(); });
-  var shd = sheet.querySelector('.shd'), y0 = null, dy = 0;   // swipe the handle down to close
-  shd.addEventListener('touchstart', function(e){ y0 = e.touches[0].clientY; dy = 0; sheet.style.transition = 'none'; }, {passive: true});
-  shd.addEventListener('touchmove', function(e){ if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); sheet.style.transform = 'translateY(' + dy + 'px)'; }, {passive: true});
-  shd.addEventListener('touchend', function(){
-    if (y0 === null) return; y0 = null; sheet.style.transition = 'transform .2s ease';
-    if (dy > 70) { sheet.style.transform = 'translateY(100%)'; setTimeout(function(){ closeSheet(); sheet.style.transition = ''; sheet.style.transform = ''; }, 190); }
-    else sheet.style.transform = '';
-  });
+  function swipeClose(dl, closeFn){   // swipe a sheet's handle down to close it
+    var hd = dl.querySelector('.shd'), y0 = null, dy = 0;
+    hd.addEventListener('touchstart', function(e){ y0 = e.touches[0].clientY; dy = 0; dl.style.transition = 'none'; }, {passive: true});
+    hd.addEventListener('touchmove', function(e){ if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); dl.style.transform = 'translateY(' + dy + 'px)'; }, {passive: true});
+    hd.addEventListener('touchend', function(){
+      if (y0 === null) return; y0 = null; dl.style.transition = 'transform .2s ease';
+      if (dy > 70) { dl.style.transform = 'translateY(100%)'; setTimeout(function(){ closeFn(); dl.style.transition = ''; dl.style.transform = ''; }, 190); }
+      else dl.style.transform = '';
+    });
+  }
+  swipeClose(sheet, closeSheet);
 
   function go(id){
     var t = document.getElementById(id); if (!t) return;
@@ -482,7 +567,7 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
     if ('onscrollend' in window) window.addEventListener('scrollend', fix);
     setTimeout(fix, 1600);
   }
-  document.querySelectorAll('.nl a[data-sec]').forEach(function(a){
+  document.querySelectorAll('a[data-sec]').forEach(function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); if (sheet.open) closeSheet(); go(a.dataset.sec); });
   });
   document.querySelector('.top .home').addEventListener('click', function(e){
@@ -495,6 +580,100 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) mark(e.target.id); }); }, {rootMargin: '-45% 0px -50% 0px'});
     document.querySelectorAll('main section[id]').forEach(function(s){ io.observe(s); });
   }
+
+  // motion: content rises into place as it comes into view, the numbers count up, the header compacts and
+  // shows how far you have read, the cover drifts gently. All of it is skipped when the phone asks for less motion.
+  var calm = reduce || !('IntersectionObserver' in window);
+  var topBar = document.querySelector('.top'), prog = topBar.querySelector('.prog'), heroImg = document.querySelector('.hero img'), ticking = false;
+  function onScroll(){
+    ticking = false;
+    var y = window.scrollY || 0, h = document.documentElement.scrollHeight - innerHeight;
+    topBar.classList.toggle('compact', y > 40);
+    prog.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, y / h).toFixed(4) : 0) + ')';
+    if (!calm && heroImg && y < 1400) heroImg.style.translate = '0 ' + (y * 0.28).toFixed(1) + 'px';
+  }
+  window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive: true});
+  onScroll();
+  function countUp(el){
+    var n = +el.dataset.n, t0 = 0;
+    function f(t){ if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }
+    requestAnimationFrame(f);
+  }
+  if (!calm) {
+    var ro = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }); }, {rootMargin: '0px 0px -6% 0px', threshold: 0.06});
+    document.querySelectorAll('main .kick, main h2, .lead, .goal, .promise, .letter, .pillar, .tile, .cand, .mayor, .song, .endorse, main .nl, .stats, main .vbtn, main .note, .cta').forEach(function(el){
+      el.classList.add('rv');
+      var p = el.parentElement;
+      if (p && /\b(grid|cands)\b/.test(p.className)) el.style.transitionDelay = (Array.prototype.indexOf.call(p.children, el) % 2) * 80 + 'ms';
+      ro.observe(el);
+    });
+    var co = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { countUp(e.target); co.unobserve(e.target); } }); }, {threshold: 0.6});
+    document.querySelectorAll('.st b[data-n]').forEach(function(b){ b.textContent = '0'; co.observe(b); });
+  }
+
+  // app: works offline once opened, and can be added to the home screen
+  var isApp = document.documentElement.classList.contains('app'), installEvt = null, ihelp = document.getElementById('ihelp');
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(reg){
+        var seen = performance.getEntriesByType('resource').map(function(e){ return e.name; });
+        if (reg.active) reg.active.postMessage({keep: seen, all: isApp});
+      }).catch(function(){});
+    });
+  }
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); installEvt = e; });
+  window.addEventListener('appinstalled', function(){ installEvt = null; document.documentElement.classList.add('installed'); toast('✓ Ana ekranınıza eklendi'); });
+  function installHelp(){
+    var ua = navigator.userAgent, ios = /iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var shareIc = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>';
+    var intro = 'Sayfa telefonunuzda uygulama gibi açılır, internet olmadan da çalışır.', steps;
+    if (ios) steps = ['Paylaş düğmesine ' + shareIc + ' dokunun', '“Ana Ekrana Ekle”yi seçin', 'Sağ üstte “Ekle”ye dokunun'];
+    else if (/Android/.test(ua)) steps = ['WhatsApp içinde açıldıysa önce menüden “Chrome’da aç”ı seçin', 'Chrome menüsünü (⋮) açın', '“Uygulamayı yükle” ya da “Ana ekrana ekle”yi seçin'];
+    else { intro = 'Sayfa bilgisayarınızda ayrı bir pencerede, uygulama gibi açılır.'; steps = ['Adres çubuğunun sağındaki yükle simgesine tıklayın', '“Yükle”yi seçin']; }
+    document.getElementById('ihelpP').textContent = intro;
+    document.getElementById('ihelpL').innerHTML = steps.map(function(s){ return '<li><span>' + s + '</span></li>'; }).join('');
+    if (ihelp.showModal) ihelp.showModal(); else ihelp.setAttribute('open', '');
+  }
+  function closeHelp(){ if (ihelp.close) ihelp.close(); else ihelp.removeAttribute('open'); }
+  ihelp.querySelector('.sx').addEventListener('click', closeHelp);
+  ihelp.addEventListener('click', function(e){ if (e.target === ihelp) closeHelp(); });
+  swipeClose(ihelp, closeHelp);
+  document.querySelectorAll('a[data-act="install"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault(); if (sheet.open) closeSheet();
+      if (installEvt) { var ev = installEvt; installEvt = null; ev.prompt(); }
+      else installHelp();
+    });
+  });
+  var splash = document.querySelector('.splash');   // launch screen when opened from the home screen
+  if (isApp && splash) {
+    var born = Date.now(), lift = function(){ setTimeout(function(){ splash.classList.add('gone'); }, Math.max(0, 700 - (Date.now() - born))); };
+    if (document.readyState === 'complete') lift(); else window.addEventListener('load', lift);
+    setTimeout(function(){ splash.classList.add('gone'); }, 2500);
+  }
+
+  // every candidate has a link of their own: shared from their card, it opens the page at that card
+  var BASE = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+  document.querySelectorAll('.cshare').forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      var link = BASE + 'aday/' + b.dataset.slug + '/', text = b.dataset.name + ' · Güzelyurt Belediye Meclis Üyesi Adayı';
+      if (navigator.share) holdMusic(navigator.share({title: text, text: text, url: link})).catch(function(){});
+      else { if (!song.paused) { song.pause(); leftPage = true; } window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + link), '_blank', 'noopener'); }
+    });
+  });
+  function landOnCandidate(){
+    var m = /^#aday-(\d+)$/.exec(location.hash), card = m && document.getElementById('aday-' + m[1]);
+    if (!card) return;
+    card.classList.add('in');
+    setTimeout(function(){
+      card.scrollIntoView({block: 'center', behavior: 'auto'});
+      card.classList.remove('hl'); void card.offsetWidth; card.classList.add('hl');
+      setTimeout(function(){ card.classList.remove('hl'); }, 2600);
+    }, 80);
+  }
+  landOnCandidate();
+  window.addEventListener('hashchange', landOnCandidate);
 })();
 </script>
 </body>
