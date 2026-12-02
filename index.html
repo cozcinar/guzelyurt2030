@@ -36,10 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top .nm b{display:block;font:800 21px/1.05 'Barlow Semi Condensed';letter-spacing:.01em}
 .top .nm span{font:500 13px/1.2 'Barlow';opacity:.95}
 .top .dt{margin-left:auto;background:var(--navy);border-radius:999px;padding:6px 12px;font:700 14px/1 'Barlow Semi Condensed';letter-spacing:.06em;white-space:nowrap}
-.chips{position:sticky;top:62px;z-index:29;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chips a{flex:none;text-decoration:none;color:var(--ink);font:700 15px/1 'Barlow Semi Condensed';letter-spacing:.04em;padding:9px 14px;border-radius:999px;background:#EEF0F3}
-.chips a.on{background:var(--ink);color:#fff}
+.top .home{display:flex;align-items:center;gap:10px;min-width:0;color:inherit;text-decoration:none}
 /* hero */
 .hero img{width:100%;height:auto}
 .strip{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);color:#fff;padding:12px 16px}
@@ -47,7 +44,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .strip b em{font-style:normal;color:#FFB48C;font-weight:600}
 .strip span{font:600 15px/1.2 'Barlow';text-align:right}
 /* sections */
-section{padding:34px 18px 10px;scroll-margin-top:118px}
+section{padding:34px 18px 10px;scroll-margin-top:62px}
 .kick{font:700 14px/1.3 'Barlow Semi Condensed';letter-spacing:.32em;text-transform:uppercase;color:var(--ink);margin:0 0 8px}
 h2{font:800 30px/1.08 'Barlow Semi Condensed';margin:0 0 14px;letter-spacing:.005em}
 h2.o{color:var(--o)}
@@ -58,7 +55,7 @@ h2.o{color:var(--o)}
 /* letter */
 .letter{background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(20,30,60,.08);overflow:hidden}
 .portrait{position:relative;background:linear-gradient(180deg,#e9eef5 0%,#fff 85%);padding-top:18px}
-.portrait img{width:62%;margin:0 auto}
+.portrait img{width:62%;height:auto;margin:0 auto}
 .nameband{position:absolute;left:0;right:0;bottom:0}
 .nameband b{display:block;background:var(--o);color:#fff;font:800 28px/1 'Barlow Semi Condensed';padding:11px 16px 9px;width:max-content;max-width:92%}
 .nameband span{display:block;background:var(--navy);color:#fff;font:700 15px/1 'Barlow Semi Condensed';letter-spacing:.06em;padding:9px 16px;width:max-content;max-width:100%}
@@ -105,7 +102,7 @@ h2.o{color:var(--o)}
 .note{font:500 14px/1.4 'Barlow';color:#555;margin:12px 2px 0}
 /* candidates */
 .mayor{position:relative;background:linear-gradient(180deg,#2f80d8 0%,#7fb6ee 70%,#dfe9f5 100%);border-radius:14px;overflow:hidden;margin-bottom:14px;min-height:300px}
-.mayor img{position:relative;width:78%;margin:14px auto 0}
+.mayor img{position:relative;width:78%;height:auto;margin:14px auto 0}
 .mayor .nameband{position:absolute}
 .cands{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cand{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 14px rgba(20,30,60,.08);display:flex;flex-direction:column}
@@ -131,6 +128,37 @@ h2.o{color:var(--o)}
 .spot iframe{display:block;width:100%;height:152px;border:0}
 .btn.sp{background:#121212;color:#fff;margin-top:12px}
 .btn.sp svg{color:#1ED760}
+/* sections: contents list + sheet */
+.toc{padding:28px 18px 4px}
+.nl{list-style:none;margin:0;padding:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 22px rgba(20,30,60,.07),0 0 0 1px var(--line)}
+.nl a{display:flex;align-items:center;gap:14px;padding-left:14px;min-height:64px;color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.nl a:active{background:#EEF0F3}
+.nl a:focus-visible{outline:3px solid var(--navy);outline-offset:-3px}
+.ni{flex:none;width:40px;height:40px;border-radius:11px;background:#FDE9DF;color:var(--o);display:grid;place-items:center}
+.ni svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nt{flex:1;min-width:0;align-self:stretch;display:flex;align-items:center;gap:8px;padding:11px 12px 11px 0;border-top:1px solid var(--line)}
+.nl li:first-child .nt{border-top:0}
+.nx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.nx b{font:700 19px/1.1 'Barlow Semi Condensed';letter-spacing:.01em}
+.nx i{font:500 14.5px/1.25 'Barlow';font-style:normal;color:#686B72}
+.nc{flex:none;width:18px;height:18px;fill:none;stroke:#B5B8BF;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.nl+.nl{margin-top:14px}
+.btn.menu{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.menu svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.sheet{top:auto;bottom:0;margin:0 auto;width:min(560px,100vw);max-height:86dvh;background:var(--bg);color:var(--ink);border-radius:22px 22px 0 0;overflow:auto;overscroll-behavior:contain}
+.sheet::backdrop{background:rgba(10,14,22,.5)}
+.sheet[open]{animation:shUp .3s cubic-bezier(.2,.9,.25,1)}
+@keyframes shUp{from{transform:translateY(30%);opacity:0}to{transform:none;opacity:1}}
+.shin{padding:0 14px calc(16px + var(--safe-b))}
+.shd{position:relative;display:flex;align-items:center;justify-content:space-between;padding:24px 4px 14px;touch-action:none}
+.shd::before{content:"";position:absolute;left:50%;top:8px;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:#C7CAD0}
+.shd b{font:800 26px/1 'Barlow Semi Condensed';letter-spacing:.01em}
+.sx{border:0;background:#E3E5E9;color:var(--ink);border-radius:999px;padding:10px 16px;font:700 16px/1 'Barlow Semi Condensed';letter-spacing:.03em}
+.sheet .nl a[aria-current]{background:#FFF5EF}
+.sheet .nl a[aria-current] .ni{background:var(--o);color:#fff}
+.sheet .nl a[aria-current] .nc{display:none}
+.sheet .nl a[aria-current] .nt::after{content:"Buradasınız";flex:none;font:700 11.5px/1 'Barlow';letter-spacing:.02em;color:#B8400F;background:#FDE3D5;padding:5px 8px;border-radius:999px}
+@media (prefers-reduced-motion:reduce){.sheet[open]{animation:none}}
 footer{padding:22px 18px 30px;font:500 13.5px/1.45 'Barlow';color:#555}
 footer b{color:var(--ink)}
 /* bottom bar */
@@ -151,7 +179,7 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
 .dlg .cap .vbtn svg{background:#fff;color:var(--o)}
 .dlg .tag{position:absolute;left:10px;bottom:10px;font-size:12.5px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (min-width:561px){.top,.chips{max-width:560px;margin:0 auto}.bbar{max-width:560px;margin:0 auto}}
+@media (min-width:561px){.top{max-width:560px;margin:0 auto}.bbar{max-width:560px;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .top .nm b,.top .nm span{white-space:nowrap}
 @media (max-width:380px){.top .nm b{font-size:18px}.top .nm span{font-size:11.5px}.top .dt{font-size:12.5px;padding:5px 9px}.strip b{font-size:19px}.strip span{font-size:13.5px}}
@@ -161,23 +189,25 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
 <body>
 <div class="wrap">
 <header class="top">
-  <img src="img/ubp_turuncu.png" alt="UBP">
-  <div class="nm"><b>Mahmut ÖZÇINAR</b><span>Güzelyurt Belediye Başkan Adayı</span></div>
+  <a class="home" href="#" aria-label="Başa dön: Mahmut ÖZÇINAR, Güzelyurt Belediye Başkan Adayı"><img src="img/ubp_turuncu.png" alt="">
+  <span class="nm"><b>Mahmut ÖZÇINAR</b><span>Güzelyurt Belediye Başkan Adayı</span></span></a>
   <div class="dt">6 ARALIK</div>
 </header>
-<nav class="chips" aria-label="Bölümler">
-  <a href="#mektup">Mektup</a><a href="#vizyon">2030 Vizyonu</a><a href="#tamamlanan">Tamamlanan</a><a href="#devam">Devam eden</a><a href="#adaylar">Adaylar</a><a href="#sarki">Şarkı</a><a href="#paylas">Paylaş</a>
-</nav>
 <main>
 <h1 class="sr">Mahmut ÖZÇINAR, Güzelyurt Belediye Başkan Adayı: Hedef Güzelyurt 2030</h1>
 <div class="hero"><img src="img/kapak.jpg" width="1100" height="1028" alt="Mahmut ÖZÇINAR, Güzelyurt Belediye Başkan Adayı. Hedef Güzelyurt 2030." fetchpriority="high"></div>
 <div class="strip"><b>HEDEF <em>Güzelyurt</em> 2030</b><span>Seçim günü<br>6 Aralık 2026 Pazar</span></div>
 
+<nav class="toc" aria-label="Bölümler">
+  <p class="kick">Bölümler</p>
+  <ul class="nl"><li><a href="#mektup" data-sec="mektup"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m3.8 7.2 8.2 6 8.2-6"/></svg></span><span class="nt"><span class="nx"><b>Mektup</b><i>Güzelyurt halkına</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li><li><a href="#vizyon" data-sec="vizyon"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="nt"><span class="nx"><b>2030 Vizyonu</b><i>10 başlık</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li><li><a href="#tamamlanan" data-sec="tamamlanan"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.2"/></svg></span><span class="nt"><span class="nx"><b>Tamamlanan projeler</b><i>16 proje</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li><li><a href="#devam" data-sec="devam"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20.5V4"/><path d="M4 20.5h7"/><path d="M3 7.5h18"/><path d="M7 4 3 7.5M7 4l9 3.5"/><path d="M18 7.5V12"/><path d="M16.5 12h3v2.6h-3z"/></svg></span><span class="nt"><span class="nx"><b>Devam eden projeler</b><i>8 proje</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li><li><a href="#adaylar" data-sec="adaylar"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.4-3.2 2.7-5.2 5.5-5.2s5.1 2 5.5 5.2"/><circle cx="16.8" cy="9.3" r="2.6"/><path d="M15.6 14.6c2.6-.3 4.6 1.4 5 4.4"/></svg></span><span class="nt"><span class="nx"><b>Meclis üyesi adayları</b><i>14 aday</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li><li><a href="#sarki" data-sec="sarki"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6.2l10.5-2v11.3"/><circle cx="6.6" cy="17.6" r="2.4"/><circle cx="17.1" cy="15.6" r="2.4"/></svg></span><span class="nt"><span class="nx"><b>Seçim şarkımız</b><i>Emek inanç heyecan</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li></ul>
+</nav>
+
 <div class="endorse"><img src="img/unal_ustel.jpg" width="1100" height="1028" loading="lazy" alt="Hayatı kolaylaştıran projelerle: Dünden güçlü, yarına hazır belediyeler. Ünal Üstel, UBP Genel Başkanı ve Başbakan."></div>
 
 <section id="mektup">
   <div class="letter">
-    <div class="portrait"><img src="img/mektup_mahmut.webp" alt="Mahmut ÖZÇINAR" loading="lazy">
+    <div class="portrait"><img src="img/mektup_mahmut.webp" width="620" height="970" alt="Mahmut ÖZÇINAR" loading="lazy">
       <div class="nameband"><b>Mahmut ÖZÇINAR</b><span>GÜZELYURT BELEDİYE BAŞKAN ADAYI</span></div></div>
     <div class="ltx">
       <h3>Geçmişten Aldığımız Güçle, Geleceğe Birlikte…</h3>
@@ -196,7 +226,7 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
   <p class="goal">Daha az su tüketen, daha az enerji harcayan, daha az atık üreten, daha fazla yeşil alana sahip, teknolojiyi kullanan, üreten, sosyal, güvenli ve yaşanabilir bir Güzelyurt'tur.</p>
   <div class="promise"><q>Bizim için 2030 bir tarih değil, geleceğe verdiğimiz bir sözdür.</q><span>Mahmut ÖZÇINAR</span><small>Güzelyurt UBP Belediye Başkan Adayı</small></div>
   <button class="vbtn" data-video="06"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span><b>Videoyu izle</b><i>28 yıllık görev, Hedef 2030 Güzelyurt</i></span></button>
-  <div class="pillars"><article class="pillar" style="--c:#F35E19"><div class="pph"><img src="img/v_enerji.jpg" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_enerji.png" alt=""></div><h3>YENİLENEBİLİR ENERJİ</h3><p>Güneş başta olmak üzere yenilenebilir enerji kaynaklarının kullanımını artırarak enerji verimliliğini yükseltmek.</p></div></article><article class="pillar" style="--c:#00ADEF"><div class="pph"><img src="img/v_su.jpg" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_su.png" alt=""></div><h3>SUYU KORUYAN GÜZELYURT</h3><p>Su kaynaklarımızı koruyacak, su tasarrufunu yaygınlaştıracak ve atık suların arıtılarak yeniden değerlendirilmesini sağlayacak projeleri geliştirmek.</p></div></article><article class="pillar" style="--c:#80CC28"><div class="pph"><img src="img/v_atik.jpg" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_atik.png" alt=""></div><h3>SIFIR ATIK VE GERİ DÖNÜŞÜM</h3><p>Atıkların kaynağında ayrıştırıldığı, geri dönüşümün günlük yaşamın bir parçası haline geldiği bir şehir hedeflemek.</p></div></article><article class="pillar" style="--c:#F1471D"><div class="pph"><img src="img/v_ulasim.jpg" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_ulasim.png" alt=""></div><h3>ULAŞILABİLİR VE GÜVENLİ GÜZELYURT</h3><p>Yol, kaldırım, ulaşım, otopark ve kent altyapısını çağdaş standartlara taşımak; güvenli ve erişilebilir yaşam alanlarını artırmak.</p></div></article><article class="pillar" style="--c:#42B23C"><div class="pph"><img src="img/v_yesil.jpg" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_yesil.png" alt=""></div><h3>YEŞİL VE SÜRDÜRÜLEBİLİR GÜZELYURT</h3><p>Yeşil alanları artırmak, iklim değişikliğine karşı dirençli bir kent oluşturmak ve çevre bilincini toplumun tüm kesimlerine yaymak.</p></div></article><article class="pillar" style="--c:#183C6C"><div class="pph"><img src="img/v_ortak.jpg" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_ortak.png" alt=""></div><h3>ORTAK AKILLA YÖNETİLEN GÜZELYURT</h3><p>Vatandaşın karar alma süreçlerine katıldığı, şeffaf, hesap verebilir ve yenilikçi bir belediyecilik anlayışını güçlendirmek.</p></div></article><article class="pillar" style="--c:#EC008C"><div class="pph"><img src="img/v_dijital.jpg" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_dijital.png" alt=""></div><h3>AKILLI VE DİJİTAL BELEDİYECİLİK</h3><p>Teknolojiyi hizmetlerin merkezine taşıyarak e-belediyecilik, dijital hizmetler ve akıllı şehir uygulamalarını geliştirmek.</p></div></article><article class="pillar" style="--c:#A7A5A6"><div class="pph"><img src="img/v_ureten.jpg" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_ureten.png" alt=""></div><h3>ÜRETEN VE GÜÇLENEN GÜZELYURT</h3><p>Tarım, narenciye, turizm, ticaret ve yerel üretimi destekleyerek ekonomik canlılığı artırmak; Güzelyurt&#x27;un marka değerini yükseltmek.</p></div></article><article class="pillar" style="--c:#094270"><div class="pph"><img src="img/v_insan.jpg" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_insan.png" alt=""></div><h3>İNSAN ODAKLI GÜZELYURT</h3><p>Çocukların, gençlerin, kadınların, yaşlıların ve engelli bireylerin şehir yaşamına eşit ve aktif biçimde katılabildiği sosyal bir kent oluşturmak.</p></div></article><article class="pillar" style="--c:#F4702D"><div class="pph"><img src="img/v_kultur.jpg" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_kultur.png" alt=""></div><h3>KÜLTÜR VE TARİHİNİ KORUYAN GÜZELYURT</h3><p>Güzelyurt&#x27;un tarihi, kültürel ve doğal değerlerini koruyarak bunları turizm ve kent yaşamının önemli bir parçası haline getirmek.</p></div></article></div>
+  <div class="pillars"><article class="pillar" style="--c:#F35E19"><div class="pph"><img src="img/v_enerji.jpg" width="648" height="521" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_enerji.png" alt=""></div><h3>YENİLENEBİLİR ENERJİ</h3><p>Güneş başta olmak üzere yenilenebilir enerji kaynaklarının kullanımını artırarak enerji verimliliğini yükseltmek.</p></div></article><article class="pillar" style="--c:#00ADEF"><div class="pph"><img src="img/v_su.jpg" width="653" height="517" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_su.png" alt=""></div><h3>SUYU KORUYAN GÜZELYURT</h3><p>Su kaynaklarımızı koruyacak, su tasarrufunu yaygınlaştıracak ve atık suların arıtılarak yeniden değerlendirilmesini sağlayacak projeleri geliştirmek.</p></div></article><article class="pillar" style="--c:#80CC28"><div class="pph"><img src="img/v_atik.jpg" width="653" height="515" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_atik.png" alt=""></div><h3>SIFIR ATIK VE GERİ DÖNÜŞÜM</h3><p>Atıkların kaynağında ayrıştırıldığı, geri dönüşümün günlük yaşamın bir parçası haline geldiği bir şehir hedeflemek.</p></div></article><article class="pillar" style="--c:#F1471D"><div class="pph"><img src="img/v_ulasim.jpg" width="648" height="521" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_ulasim.png" alt=""></div><h3>ULAŞILABİLİR VE GÜVENLİ GÜZELYURT</h3><p>Yol, kaldırım, ulaşım, otopark ve kent altyapısını çağdaş standartlara taşımak; güvenli ve erişilebilir yaşam alanlarını artırmak.</p></div></article><article class="pillar" style="--c:#42B23C"><div class="pph"><img src="img/v_yesil.jpg" width="653" height="517" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_yesil.png" alt=""></div><h3>YEŞİL VE SÜRDÜRÜLEBİLİR GÜZELYURT</h3><p>Yeşil alanları artırmak, iklim değişikliğine karşı dirençli bir kent oluşturmak ve çevre bilincini toplumun tüm kesimlerine yaymak.</p></div></article><article class="pillar" style="--c:#183C6C"><div class="pph"><img src="img/v_ortak.jpg" width="653" height="521" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_ortak.png" alt=""></div><h3>ORTAK AKILLA YÖNETİLEN GÜZELYURT</h3><p>Vatandaşın karar alma süreçlerine katıldığı, şeffaf, hesap verebilir ve yenilikçi bir belediyecilik anlayışını güçlendirmek.</p></div></article><article class="pillar" style="--c:#EC008C"><div class="pph"><img src="img/v_dijital.jpg" width="657" height="518" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_dijital.png" alt=""></div><h3>AKILLI VE DİJİTAL BELEDİYECİLİK</h3><p>Teknolojiyi hizmetlerin merkezine taşıyarak e-belediyecilik, dijital hizmetler ve akıllı şehir uygulamalarını geliştirmek.</p></div></article><article class="pillar" style="--c:#A7A5A6"><div class="pph"><img src="img/v_ureten.jpg" width="657" height="525" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_ureten.png" alt=""></div><h3>ÜRETEN VE GÜÇLENEN GÜZELYURT</h3><p>Tarım, narenciye, turizm, ticaret ve yerel üretimi destekleyerek ekonomik canlılığı artırmak; Güzelyurt&#x27;un marka değerini yükseltmek.</p></div></article><article class="pillar" style="--c:#094270"><div class="pph"><img src="img/v_insan.jpg" width="656" height="526" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_insan.png" alt=""></div><h3>İNSAN ODAKLI GÜZELYURT</h3><p>Çocukların, gençlerin, kadınların, yaşlıların ve engelli bireylerin şehir yaşamına eşit ve aktif biçimde katılabildiği sosyal bir kent oluşturmak.</p></div></article><article class="pillar" style="--c:#F4702D"><div class="pph"><img src="img/v_kultur.jpg" width="652" height="521" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_kultur.png" alt=""></div><h3>KÜLTÜR VE TARİHİNİ KORUYAN GÜZELYURT</h3><p>Güzelyurt&#x27;un tarihi, kültürel ve doğal değerlerini koruyarak bunları turizm ve kent yaşamının önemli bir parçası haline getirmek.</p></div></article></div>
 </section>
 
 <section id="tamamlanan">
@@ -216,7 +246,7 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
 <section id="adaylar">
   <p class="kick">Belediye</p>
   <h2>Meclis Üyesi Adaylarımız</h2>
-  <div class="mayor"><img src="img/meclis_mahmut.webp" alt="Mahmut ÖZÇINAR" loading="lazy">
+  <div class="mayor"><img src="img/meclis_mahmut.webp" width="720" height="779" alt="Mahmut ÖZÇINAR" loading="lazy">
     <div class="nameband"><b>Mahmut ÖZÇINAR</b><span>GÜZELYURT BELEDİYE BAŞKAN ADAYI</span></div></div>
   <div class="cands"><article class="cand"><div class="cph"><img src="img/aday_01.jpg" width="480" height="603" alt="Hasret Münevver MAVİDENİZ" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">1</span><span class="cname"><b>Hasret Münevver <em>MAVİDENİZ</em></b><i>Kaymakamlık Personeli</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_02.jpg" width="480" height="603" alt="Emre SAĞANAK" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">2</span><span class="cname"><b>Emre <em>SAĞANAK</em></b><i>İş İnsanı</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_03.jpg" width="480" height="603" alt="Cemal İNECİ" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">3</span><span class="cname"><b>Cemal <em>İNECİ</em></b><i>LAÜ Personeli</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_04.jpg" width="480" height="603" alt="Kemal SAYGILI" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">4</span><span class="cname"><b>Kemal <em>SAYGILI</em></b><i>İşletme Müdürü</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_05.jpg" width="480" height="603" alt="Münüse ÖZKUL" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">5</span><span class="cname"><b>Münüse <em>ÖZKUL</em></b><i>Ev Hanımı</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_06.jpg" width="480" height="603" alt="İbrahim ÇERKEZ" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">6</span><span class="cname"><b>İbrahim <em>ÇERKEZ</em></b><i>İş İnsanı</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_07.jpg" width="480" height="603" alt="Nahit KAMER" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">7</span><span class="cname"><b>Nahit <em>KAMER</em></b><i>Mimar</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_08.jpg" width="480" height="603" alt="Hasan KALKANLI" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">8</span><span class="cname"><b>Hasan <em>KALKANLI</em></b><i>İş İnsanı</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_09.jpg" width="480" height="603" alt="Salih SALDAM" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">9</span><span class="cname"><b>Salih <em>SALDAM</em></b><i>İş İnsanı</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_10.jpg" width="480" height="603" alt="Leman BEYKAN" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">10</span><span class="cname"><b>Leman <em>BEYKAN</em></b><i>Kimyager</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_11.jpg" width="480" height="603" alt="Birsel ÖKMEN" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">11</span><span class="cname"><b>Birsel <em>ÖKMEN</em></b><i>Avukat</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_12.jpg" width="480" height="603" alt="Hamza AKKARGILI" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">12</span><span class="cname"><b>Hamza <em>AKKARGILI</em></b><i>KIB-TEK Personeli</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_13.jpg" width="480" height="603" alt="Yağmur SÖNMEZAY" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">13</span><span class="cname"><b>Yağmur <em>SÖNMEZAY</em></b><i>Ev Hanımı</i></span></div></article><article class="cand"><div class="cph"><img src="img/aday_14.jpg" width="480" height="603" alt="Buğra SADIK" loading="lazy" decoding="async"></div><div class="cbar"><span class="cnum">14</span><span class="cname"><b>Buğra <em>SADIK</em></b><i>İş İnsanı</i></span></div></article></div>
 </section>
@@ -244,9 +274,17 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
 </div>
 
 <div class="bbar">
+  <button class="btn menu" id="menuBtn" type="button" aria-haspopup="dialog" aria-controls="sheet" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.6" cy="6.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.6" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.6" cy="17.5" r="1.3" fill="currentColor" stroke="none"/></svg>Bölümler</button>
   <a class="btn wa" id="wa1" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.2-3.9 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.8 0-5.9 4.9-10.6 11-10.6s11 4.8 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.6-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7.2-.2.3-.4.5-.6.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg>Paylaş</a>
-  <a class="btn pdf" href="Mahmut_Ozcinar_Brosur_2026.pdf" download>PDF indir</a>
 </div>
+
+<dialog id="sheet" class="sheet" aria-labelledby="sheetT">
+  <div class="shin">
+    <div class="shd"><b id="sheetT">Bölümler</b><button class="sx" type="button">Kapat</button></div>
+    <ul class="nl"><li><a href="#mektup" data-sec="mektup"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m3.8 7.2 8.2 6 8.2-6"/></svg></span><span class="nt"><span class="nx"><b>Mektup</b><i>Güzelyurt halkına</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li><li><a href="#vizyon" data-sec="vizyon"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="nt"><span class="nx"><b>2030 Vizyonu</b><i>10 başlık</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li><li><a href="#tamamlanan" data-sec="tamamlanan"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.2"/></svg></span><span class="nt"><span class="nx"><b>Tamamlanan projeler</b><i>16 proje</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li><li><a href="#devam" data-sec="devam"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20.5V4"/><path d="M4 20.5h7"/><path d="M3 7.5h18"/><path d="M7 4 3 7.5M7 4l9 3.5"/><path d="M18 7.5V12"/><path d="M16.5 12h3v2.6h-3z"/></svg></span><span class="nt"><span class="nx"><b>Devam eden projeler</b><i>8 proje</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li><li><a href="#adaylar" data-sec="adaylar"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.4-3.2 2.7-5.2 5.5-5.2s5.1 2 5.5 5.2"/><circle cx="16.8" cy="9.3" r="2.6"/><path d="M15.6 14.6c2.6-.3 4.6 1.4 5 4.4"/></svg></span><span class="nt"><span class="nx"><b>Meclis üyesi adayları</b><i>14 aday</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li><li><a href="#sarki" data-sec="sarki"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6.2l10.5-2v11.3"/><circle cx="6.6" cy="17.6" r="2.4"/><circle cx="17.1" cy="15.6" r="2.4"/></svg></span><span class="nt"><span class="nx"><b>Seçim şarkımız</b><i>Emek inanç heyecan</i></span><svg class="nc" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></span></a></li></ul>
+    <ul class="nl"><li><a href="Mahmut_Ozcinar_Brosur_2026.pdf" download><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10.2 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></span><span class="nt"><span class="nx"><b>Broşürü indir</b><i>PDF · 3,5 MB</i></span></span></a></li></ul>
+  </div>
+</dialog>
 
 <dialog id="dlg" aria-label="Ayrıntı">
   <div class="dlg">
@@ -302,12 +340,48 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
     });
   });
 
-  // highlight the chip of the section on screen
-  var chips = {}; document.querySelectorAll('.chips a').forEach(function(a){ chips[a.getAttribute('href').slice(1)] = a; });
+  // sections: contents list, bottom sheet, "you are here"
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sheet = document.getElementById('sheet'), menuBtn = document.getElementById('menuBtn');
+  function openSheet(){ if (sheet.showModal) sheet.showModal(); else sheet.setAttribute('open', ''); menuBtn.setAttribute('aria-expanded', 'true'); }
+  function closeSheet(){ if (sheet.close) sheet.close(); else sheet.removeAttribute('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  sheet.addEventListener('close', function(){ menuBtn.setAttribute('aria-expanded', 'false'); });
+  menuBtn.addEventListener('click', openSheet);
+  sheet.querySelector('.sx').addEventListener('click', closeSheet);
+  sheet.addEventListener('click', function(e){ if (e.target === sheet) closeSheet(); });
+  var shd = sheet.querySelector('.shd'), y0 = null, dy = 0;   // swipe the handle down to close
+  shd.addEventListener('touchstart', function(e){ y0 = e.touches[0].clientY; dy = 0; sheet.style.transition = 'none'; }, {passive: true});
+  shd.addEventListener('touchmove', function(e){ if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); sheet.style.transform = 'translateY(' + dy + 'px)'; }, {passive: true});
+  shd.addEventListener('touchend', function(){
+    if (y0 === null) return; y0 = null; sheet.style.transition = 'transform .2s ease';
+    if (dy > 70) { sheet.style.transform = 'translateY(100%)'; setTimeout(function(){ closeSheet(); sheet.style.transition = ''; sheet.style.transform = ''; }, 190); }
+    else sheet.style.transform = '';
+  });
+
+  function go(id){
+    var t = document.getElementById(id); if (!t) return;
+    t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+    var done = false;
+    function fix(){   // land exactly, even if something above finished loading mid-scroll
+      if (done) return; done = true; window.removeEventListener('scrollend', fix);
+      var off = Math.abs(t.getBoundingClientRect().top - (parseFloat(getComputedStyle(t).scrollMarginTop) || 0));
+      if (off > 8 && off < 260) t.scrollIntoView({block: 'start'});
+    }
+    if ('onscrollend' in window) window.addEventListener('scrollend', fix);
+    setTimeout(fix, 1600);
+  }
+  document.querySelectorAll('.nl a[data-sec]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); if (sheet.open) closeSheet(); go(a.dataset.sec); });
+  });
+  document.querySelector('.top .home').addEventListener('click', function(e){
+    e.preventDefault(); window.scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'});
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+  });
+  var rows = document.querySelectorAll('.nl a[data-sec]');
+  function mark(id){ rows.forEach(function(a){ if (a.dataset.sec === id) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); }); }
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting) { Object.values(chips).forEach(function(a){ a.classList.remove('on'); }); var a = chips[e.target.id]; if (a) { a.classList.add('on'); var c=a.parentNode; c.scrollTo({left: a.offsetLeft - c.clientWidth/2 + a.clientWidth/2, behavior:'smooth'}); } } });
-    }, {rootMargin: '-45% 0px -50% 0px'});
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) mark(e.target.id); }); }, {rootMargin: '-45% 0px -50% 0px'});
     document.querySelectorAll('main section[id]').forEach(function(s){ io.observe(s); });
   }
 })();
