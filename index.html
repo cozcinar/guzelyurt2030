@@ -289,15 +289,26 @@ dialog[open]::backdrop{animation:bdIn .3s ease}
 .sback{display:inline-flex;align-items:center;gap:2px;margin:0 0 10px -4px;padding:4px 0;border:0;background:none;color:var(--navy);font:700 17px/1 'Barlow Semi Condensed'}
 .sback svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .sph{margin:0 0 12px;font:600 16px/1.3 'Barlow';color:#4a4d54}
-.stories{display:flex;gap:10px;overflow-x:auto;margin:0 -14px;padding:3px 14px 12px;scroll-snap-type:x mandatory;scrollbar-width:none}
-.stories::-webkit-scrollbar{display:none}
-.st9{flex:none;width:100px;padding:0;border:0;background:none;scroll-snap-align:start;text-align:center;font:600 12.5px/1.2 'Barlow';color:#4a4d54}
-.st9 img{display:block;width:100px;height:178px;margin-bottom:6px;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1px var(--line);transition:box-shadow .15s}
-.st9[aria-checked="true"]{color:var(--o)}
-.st9[aria-checked="true"] img{box-shadow:0 0 0 3px var(--o)}
-.btn.igb{width:100%;color:#fff}
-.btn.igb svg{width:24px;height:24px;fill:currentColor}
-.btn.igb[disabled]{opacity:.55}
+.vrow{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.vstage{position:relative;flex:none;width:132px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#dfe2e7;box-shadow:0 8px 20px rgba(20,30,60,.2)}
+.vstage video{display:block;width:100%;height:100%;object-fit:cover}
+.vtag{position:absolute;left:6px;bottom:6px;display:flex;align-items:center;gap:4px;padding:4px 8px 4px 6px;border-radius:999px;background:rgba(24,60,108,.92);color:#fff;font:700 12px/1 'Barlow Semi Condensed';letter-spacing:.03em}
+.vtag svg{width:12px;height:12px;fill:currentColor}
+.vside{flex:1;min-width:0}
+.vh{margin:0 0 10px;font:700 17px/1.2 'Barlow Semi Condensed';color:var(--ink)}
+.vside .isteps{margin:0;gap:10px}
+.vside .isteps li{align-items:flex-start;font-size:14.5px}
+.btn.igb,.btn.fbb{width:100%;color:#fff}
+.btn.fbb{background:#1877F2}
+.btn.igb i,.btn.fbb i{display:contents}
+.btn.igb .ic-fb,.btn.fbb .ic-ig{display:none}
+.btn.igb svg,.btn.fbb svg,.btn.fbl svg{width:24px;height:24px;fill:currentColor}
+.btn.igb[disabled],.btn.fbb[disabled]{opacity:.6}
+.vlink{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;font:600 13.5px/1.25 'Barlow';color:#6a6d74;text-align:center}
+.vlink svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.vlink.ok{color:#178a46}
+.vlink.ok span::after{content:' · kopyalandı ✓'}
+.btn.fbl{width:100%;margin-top:14px;background:#fff;color:#1877F2;box-shadow:inset 0 0 0 2px #1877F2;font-size:17px}
 .isteps{display:grid;gap:9px;margin:14px 0 4px;padding:0;list-style:none;counter-reset:s}
 .isteps li{counter-increment:s;display:flex;align-items:center;gap:10px;font:500 15px/1.35 'Barlow';color:#3d4047}
 .isteps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:#E6E8EC;display:grid;place-items:center;font:800 13px/1 'Barlow Semi Condensed';color:var(--ink)}
@@ -465,12 +476,16 @@ dialog[open]::backdrop{animation:bdIn .3s ease}
         <button class="sg2" type="button" data-to="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg><span>Diğer</span></button>
       </div>
     </div>
-    <div class="spn" data-p="ig" hidden>
+    <div class="spn" data-p="vid" hidden>
       <button class="sback" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Paylaş</button>
-      <p class="sph">Instagram hikâyeniz için bir görsel seçin</p>
-      <div class="stories" id="stories" role="radiogroup" aria-label="Hikâye görseli"></div>
-      <button class="btn igb" id="igGo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>Hikâyede paylaş</span></button>
-      <ol class="isteps" id="igSteps"></ol>
+      <div class="vrow">
+        <div class="vstage"><video id="vPrev" muted playsinline loop preload="none" aria-hidden="true"></video>
+          <span class="vtag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V5.6l12-2.4v12.3a3 3 0 1 1-2-2.83V7.1l-8 1.6v9.8Z"/></svg>Şarkılı</span></div>
+        <div class="vside"><p class="vh" id="vH"></p><ol class="isteps" id="vSteps"></ol></div>
+      </div>
+      <button class="btn igb" id="vGo" type="button"><i class="ic-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></i><i class="ic-fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></i><span id="vGoT"></span></button>
+      <p class="vlink" id="vLink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4l-1.1 1.1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.1-1.1"/></svg><span id="vUrl"></span></p>
+      <button class="btn fbl" id="fbLink" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>Yalnızca bağlantıyı paylaş</span></button>
     </div>
     <div class="spn" data-p="qr" hidden>
       <button class="sback" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>Paylaş</button>
@@ -764,18 +779,20 @@ dialog[open]::backdrop{animation:bdIn .3s ease}
   var BASE = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
   // sharing: one menu for WhatsApp, Facebook, Instagram Stories, copying the link, an on-screen QR code and the
   // phone's own share menu. The page and every candidate have their own link, preview, story images and QR code.
-  var shs = document.getElementById('shs'), shareCtx = null, igFile = null, igPick = null;
-  var stories = document.getElementById('stories'), igGo = document.getElementById('igGo'), igSteps = document.getElementById('igSteps');
-  var MAINSHARE = {url: BASE, text: SHARE, title: 'Mahmut ÖZÇINAR · Hedef Güzelyurt 2030', img: 'og.jpg', qr: 'qr/ana.svg', stories: [{"src": "story/ana_kapak.jpg", "th": "story/th_ana_kapak.jpg", "name": "Başkan adayı"}, {"src": "story/ana_rakam.jpg", "th": "story/th_ana_rakam.jpg", "name": "Rakamlarla"}, {"src": "story/ana_sarki.jpg", "th": "story/th_ana_sarki.jpg", "name": "Seçim şarkısı"}, {"src": "story/ana_film.jpg", "th": "story/th_ana_film.jpg", "name": "Yeni film"}]};
-  var canFiles = (function(){ try { return !!(navigator.canShare && navigator.canShare({files: [new File([''], 'x.jpg', {type: 'image/jpeg'})]})); } catch (e) { return false; } })();
+  var shs = document.getElementById('shs'), shareCtx = null;
+  var MAINSHARE = {url: BASE, text: SHARE, title: 'Mahmut ÖZÇINAR · Hedef Güzelyurt 2030', img: 'og.jpg', qr: 'qr/ana.svg',
+    video: {src: 'video/hikaye/ana.mp4', poster: 'story/ana_kapak.jpg', name: 'hedef-guzelyurt-2030.mp4'}};
   function candShare(b){
     var n = ('0' + b.dataset.n).slice(-2), name = b.dataset.name;
     return {url: BASE + 'aday/' + b.dataset.slug + '/', title: name + ' · Meclis Üyesi Adayı',
       text: name + ' · Güzelyurt Belediye Meclis Üyesi Adayı · Hedef Güzelyurt 2030', img: 'og/aday_' + n + '.jpg', qr: 'qr/aday_' + n + '.svg',
-      stories: [{src: 'story/aday_' + n + '.jpg', th: 'story/th_aday_' + n + '.jpg', name: name}].concat(MAINSHARE.stories.slice(0, 2))};
+      video: {src: 'video/hikaye/aday_' + n + '.mp4', poster: 'story/aday_' + n + '.jpg', name: 'hedef-guzelyurt-2030-' + b.dataset.slug + '.mp4'}};
   }
   function bare(u){ return u.replace(/^https?:\/\//, '').replace(/\/$/, ''); }
-  function panel(p){ shs.querySelectorAll('.spn').forEach(function(el){ el.hidden = el.dataset.p !== p; }); }
+  function panel(p){
+    shs.querySelectorAll('.spn').forEach(function(el){ el.hidden = el.dataset.p !== p; });
+    if (p !== 'vid') vStop();
+  }
   function openShare(ctx, p){
     shareCtx = ctx;
     document.getElementById('spImg').src = ctx.img;
@@ -783,9 +800,9 @@ dialog[open]::backdrop{animation:bdIn .3s ease}
     document.getElementById('spUrl').textContent = bare(ctx.url);
     panel('main');
     if (!shs.open) { if (shs.showModal) shs.showModal(); else shs.setAttribute('open', ''); }
-    if (p === 'ig') igPanel(); else if (p === 'qr') qrPanel();
+    if (p === 'ig' || p === 'fb') vidPanel(p); else if (p === 'qr') qrPanel();
   }
-  function closeShare(){ if (shs.close) shs.close(); else shs.removeAttribute('open'); }
+  function closeShare(){ vStop(); if (shs.close) shs.close(); else shs.removeAttribute('open'); }
   shs.querySelector('.sx').addEventListener('click', closeShare);
   shs.addEventListener('click', function(e){ if (e.target === shs) closeShare(); });
   swipeClose(shs, closeShare);
@@ -806,8 +823,7 @@ dialog[open]::backdrop{animation:bdIn .3s ease}
   }
   function act(to, ctx){
     if (to === 'wa') { leave(); window.open('https://wa.me/?text=' + encodeURIComponent(ctx.text + ' ' + ctx.url), '_blank', 'noopener'); }
-    else if (to === 'fb') { leave(); window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(ctx.url), '_blank', 'noopener'); }
-    else if (to === 'ig' || to === 'qr') { if (!shs.open || shareCtx !== ctx) openShare(ctx, to); else if (to === 'ig') igPanel(); else qrPanel(); }
+    else if (to === 'ig' || to === 'fb' || to === 'qr') { if (!shs.open || shareCtx !== ctx) openShare(ctx, to); else if (to === 'qr') qrPanel(); else vidPanel(to); }
     else if (to === 'copy') copyLink(ctx.url);
     else if (to === 'more') { if (navigator.share) holdMusic(navigator.share({title: ctx.title, text: ctx.text, url: ctx.url})).catch(function(){}); else copyLink(ctx.url); }
   }
@@ -815,35 +831,75 @@ dialog[open]::backdrop{animation:bdIn .3s ease}
     b.addEventListener('click', function(){ act(b.dataset.to, b.closest('#shs') ? shareCtx : MAINSHARE); });
   });
   if (!navigator.share) document.querySelectorAll('[data-to="more"]').forEach(function(b){ b.hidden = true; });
-  function igPanel(){
-    panel('ig');
-    stories.innerHTML = shareCtx.stories.map(function(s, i){
-      return '<button class="st9" type="button" role="radio" aria-checked="' + (i === 0) + '" data-i="' + i + '"><img src="' + s.th + '" alt="" width="180" height="320">' + esc(s.name) + '</button>';
-    }).join('');
-    stories.querySelectorAll('.st9').forEach(function(b){ b.addEventListener('click', function(){ pickStory(+b.dataset.i); }); });
-    igSteps.innerHTML = (canFiles
-      ? ['Açılan menüden <b>Instagram</b>’ı, sonra <b>Hikâye</b>’yi seçin', 'Üstteki <b>çıkartma</b> simgesinden <b>Bağlantı</b>’yı seçin', 'Bağlantıyı yapıştırın; sizin için kopyaladık']
-      : ['Görsel indirilir; telefonunuzda Instagram’da <b>Hikâye</b> olarak paylaşın', '<b>Çıkartma</b> → <b>Bağlantı</b> ile sayfa bağlantısını ekleyin', 'Bağlantıyı yapıştırın; sizin için kopyaladık'])
-      .map(function(s){ return '<li><span>' + s + '</span></li>'; }).join('');
-    igGo.querySelector('span').textContent = canFiles ? 'Hikâyede paylaş' : 'Görseli indir';
-    pickStory(0);
+  // story videos: the cards in motion with the song. A website cannot open Instagram or Facebook by itself, so the
+  // video goes through the phone's own share menu, and the link is copied on the way for the Link sticker or the post text.
+  var vPrev = document.getElementById('vPrev'), vGo = document.getElementById('vGo'), vGoT = document.getElementById('vGoT'),
+      vH = document.getElementById('vH'), vSteps = document.getElementById('vSteps'), vLink = document.getElementById('vLink'),
+      vUrl = document.getElementById('vUrl'), fbLink = document.getElementById('fbLink'), vCur = null, vFile = null, vMem = {};
+  var canVid = (function(){ try { return !!(navigator.canShare && navigator.canShare({files: [new File([''], 'x.mp4', {type: 'video/mp4'})]})); } catch (e) { return false; } })();
+  var phone = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+  var VTXT = {
+    ig: {h: 'Instagram hikâyesi', go: 'Instagram’da paylaş', steps: canVid
+      ? ['Telefonun paylaşım menüsü açılır: <b>Instagram</b>, sonra <b>Hikâye</b>', 'Üstteki <b>çıkartma</b> simgesi, sonra <b>Bağlantı</b>', '<b>Yapıştırın</b>: bağlantıyı biz kopyaladık']
+      : ['Video telefonunuza iner; Instagram’da <b>Hikâye</b> olarak paylaşın', '<b>Çıkartma</b> simgesi, sonra <b>Bağlantı</b>', '<b>Yapıştırın</b>: bağlantıyı biz kopyaladık']},
+    fb: {h: 'Facebook', go: 'Facebook’ta paylaş', steps: canVid
+      ? ['Telefonun paylaşım menüsü açılır: <b>Facebook</b>', 'Hikâyede: <b>çıkartma</b>, sonra <b>Bağlantı</b>', 'Gönderide: bağlantıyı yazıya <b>yapıştırın</b>']
+      : ['Video telefonunuza iner; Facebook’ta <b>Hikâye</b> ya da <b>Gönderi</b> yapın', 'Hikâyede: <b>çıkartma</b>, sonra <b>Bağlantı</b>', 'Gönderide: bağlantıyı yazıya <b>yapıştırın</b>']}
+  };
+  function vStop(){ if (vPrev && !vPrev.paused) vPrev.pause(); }
+  function fetchVid(v){
+    if (vMem[v.src]) return vMem[v.src];
+    var p = fetch(v.src).then(function(r){
+      if (!r.ok) throw new Error(r.status);
+      var total = +r.headers.get('content-length') || 0;
+      if (!total || !r.body || !r.body.getReader) return r.blob();
+      var rd = r.body.getReader(), got = 0, parts = [];
+      return (function pump(){
+        return rd.read().then(function(x){
+          if (x.done) return new Blob(parts, {type: 'video/mp4'});
+          parts.push(x.value); got += x.value.length;
+          if (vCur === v) vGoT.textContent = 'Video hazırlanıyor… %' + Math.min(99, Math.round(got * 100 / total));
+          return pump();
+        });
+      })();
+    }).then(function(b){ return {file: new File([b], v.name, {type: 'video/mp4'}), url: URL.createObjectURL(b)}; });
+    p.catch(function(){ delete vMem[v.src]; });
+    return (vMem[v.src] = p);
   }
-  function pickStory(i){
-    igPick = shareCtx.stories[i]; igFile = null;
-    stories.querySelectorAll('.st9').forEach(function(b){ b.setAttribute('aria-checked', String(+b.dataset.i === i)); });
-    if (!canFiles) return;
-    var want = igPick; igGo.disabled = true;
-    fetch(want.src).then(function(r){ return r.blob(); }).then(function(bl){
-      if (igPick !== want) return;
-      igFile = new File([bl], 'hedef-guzelyurt-2030.jpg', {type: 'image/jpeg'}); igGo.disabled = false;
-    }).catch(function(){ igGo.disabled = false; });
+  function vidPanel(plat){
+    var t = VTXT[plat], v = vCur = shareCtx.video;
+    vFile = null; panel('vid');
+    vH.textContent = t.h;
+    vSteps.innerHTML = t.steps.map(function(s){ return '<li><span>' + s + '</span></li>'; }).join('');
+    vGo.className = 'btn ' + (plat === 'ig' ? 'igb' : 'fbb');
+    vUrl.textContent = bare(shareCtx.url); vLink.classList.remove('ok');
+    fbLink.hidden = plat !== 'fb';
+    vPrev.poster = v.poster;
+    var show = function(src){
+      if (vPrev.getAttribute('src') !== src) vPrev.src = src;
+      if (calm) return;
+      var q = vPrev.play(); if (q && q.catch) q.catch(function(){});
+    };
+    if (!canVid) { vGo.disabled = false; vGoT.textContent = 'Videoyu indir'; show(v.src); return; }
+    vGo.disabled = true; vGoT.textContent = 'Video hazırlanıyor…';
+    fetchVid(v).then(function(x){
+      if (vCur !== v) return;
+      vFile = x.file; vGo.disabled = false; vGoT.textContent = t.go; show(x.url);
+    }, function(){
+      if (vCur !== v) return;
+      vGo.disabled = false; vGoT.textContent = 'Videoyu indir'; show(v.src);
+    });
   }
-  igGo.addEventListener('click', function(){
-    copyLink(shareCtx.url, true);
-    if (canFiles && igFile) { holdMusic(navigator.share({files: [igFile]})).catch(function(){}); return; }
-    var a = document.createElement('a'); a.href = igPick.src; a.download = 'hedef-guzelyurt-2030.jpg';
+  vGo.addEventListener('click', function(){
+    copyLink(shareCtx.url, true); vLink.classList.add('ok');
+    if (canVid && vFile) { holdMusic(navigator.share({files: [vFile]})).catch(function(){}); return; }
+    var a = document.createElement('a'); a.href = vCur.src; a.download = vCur.name;
     document.body.appendChild(a); a.click(); a.remove();
-    toast('✓ Görsel indirildi, bağlantı kopyalandı');
+    toast('✓ Video iniyor, bağlantı kopyalandı');
+  });
+  fbLink.addEventListener('click', function(){   // a plain link post with the preview card; on a phone it goes through the Facebook app
+    if (phone && navigator.share) { holdMusic(navigator.share({url: shareCtx.url})).catch(function(){}); return; }
+    leave(); window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareCtx.url), '_blank', 'noopener');
   });
   function qrPanel(){
     panel('qr');
