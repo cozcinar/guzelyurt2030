@@ -257,7 +257,9 @@ dialog[open]::backdrop{animation:bdIn .3s ease}
 .ihelp li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font:800 15px/1 'Barlow Semi Condensed'}
 .ihelp li svg{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ihelp .icn{display:inline-grid;place-items:center;width:28px;height:28px;margin:0 3px;border-radius:8px;background:#E9EBEF;vertical-align:-8px}
-.ihelp .icn svg{width:17px;height:17px;vertical-align:0}
+.ihelp .icn svg,.iarl .icn svg{width:17px;height:17px;vertical-align:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.iarl .icn{display:inline-grid;place-items:center;width:28px;height:28px;margin:0 3px;border-radius:8px;background:#FDE3D5;vertical-align:-8px}
+.iarl .icn circle{fill:currentColor;stroke:none}
 .ihelp .icn circle{fill:currentColor;stroke:none}
 .btn.igo{width:100%;margin-top:4px;background:var(--o);color:#fff;text-decoration:none}
 .btn.igo.sec{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy);font-size:15.5px}
@@ -265,19 +267,21 @@ dialog[open]::backdrop{animation:bdIn .3s ease}
 .sheet.top[open]{animation:shDn .3s cubic-bezier(.2,.9,.25,1)}
 @keyframes shDn{from{transform:translateY(-16%);opacity:0}to{transform:none;opacity:1}}
 .sheet.top .shin{padding-bottom:16px}
-.iarrow{position:fixed;width:60px;height:60px;display:grid;place-items:center;border-radius:50%;background:var(--o);box-shadow:0 10px 26px rgba(243,94,25,.5);opacity:0;animation:iIn .25s .35s forwards,iBob 1.1s .6s ease-in-out infinite}
-.iarrow[hidden]{display:none}
-.iarrow svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
-.iarrow.dn{bottom:calc(8px + var(--safe-b))}
-.iarrow.up{top:calc(8px + env(safe-area-inset-top,0px))}
-.iarrow.up svg{transform:rotate(180deg)}
-.iarrow.r{right:12px}
-.iarrow.c{left:50%;margin-left:-30px}
-.iarrow.up{animation-name:iIn,iBobU}
-@keyframes iIn{to{opacity:1}}
-@keyframes iBob{50%{transform:translateY(9px)}}
-@keyframes iBobU{50%{transform:translateY(-9px)}}
-@media (prefers-reduced-motion:reduce){.iarrow{animation:iIn .2s forwards}}
+.iarw{display:flex;align-items:center;gap:10px;width:100%}
+.iarw[hidden]{display:none}
+.iarw.r{justify-content:flex-end}
+.iarw.c{justify-content:center}
+.iarw.up{padding:12px 2px 0}
+.sheet.top .shd::before{display:none}
+.sheet.top .iarw.up~.shd{padding-top:6px}
+.iarl{font:700 15.5px/1.3 'Barlow';color:#C2410C}
+.iarrow{flex:none;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:var(--o);box-shadow:0 8px 22px rgba(243,94,25,.45);animation:iBob 1.1s ease-in-out infinite}
+.iarrow svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.iarw.up .iarrow{animation-name:iBobU}
+.iarw.up .iarrow svg{transform:rotate(180deg)}
+@keyframes iBob{50%{transform:translateY(7px)}}
+@keyframes iBobU{50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){.iarrow{animation:none}}
 .ibar{position:fixed;left:12px;right:12px;bottom:calc(78px + var(--safe-b));z-index:39;max-width:470px;margin:0 auto;display:flex;align-items:center;gap:11px;padding:10px 10px 10px 12px;background:#fff;border-radius:18px;box-shadow:0 12px 32px rgba(20,30,60,.22),0 0 0 1px var(--line);opacity:0;transform:translateY(16px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
 .ibar.on{opacity:1;transform:none}
 .ibar[hidden]{display:none}
@@ -536,10 +540,10 @@ dialog[open]::backdrop{animation:bdIn .3s ease}
 
 <dialog id="ihelp" class="sheet" aria-labelledby="ihelpT">
   <div class="shin">
+    <div class="iarw up" id="iArwUp" hidden aria-hidden="true"><span class="iarl"></span><span class="iarrow"><svg viewBox="0 0 24 24"><path d="M12 4v15m-6.5-6.5L12 19l6.5-6.5"/></svg></span></div>
     <div class="shd"><b id="ihelpT">Ana ekrana ekle</b><button class="sx" type="button">Kapat</button></div>
-    <div class="ihelp"><img src="icons/icon-192.png" width="76" height="76" alt="" loading="lazy"><p id="ihelpP"></p><ol id="ihelpL"></ol><a class="btn igo" id="ihelpGo" hidden></a></div>
+    <div class="ihelp"><img src="icons/icon-192.png" width="76" height="76" alt="" loading="lazy"><p id="ihelpP"></p><ol id="ihelpL"></ol><a class="btn igo" id="ihelpGo" hidden></a><div class="iarw dn" id="iArwDn" hidden aria-hidden="true"><span class="iarl"></span><span class="iarrow"><svg viewBox="0 0 24 24"><path d="M12 4v15m-6.5-6.5L12 19l6.5-6.5"/></svg></span></div></div>
   </div>
-  <span class="iarrow" id="iArrow" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v15m-6.5-6.5L12 19l6.5-6.5"/></svg></span>
 </dialog>
 
 <dialog id="dlg" aria-label="Ayrıntı">
@@ -793,7 +797,8 @@ dialog[open]::backdrop{animation:bdIn .3s ease}
       ipad = ios && !/iPhone|iPod/.test(ua), android = /Android/.test(ua),
       inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|LinkedInApp|TikTok|musical_ly|Snapchat|Line\/|GSA\/|Twitter/i.test(ua) || (android && /; wv\)/.test(ua)),
       safariMajor = +((ua.match(/Version\/(\d+)/) || [])[1] || 0);
-  var ibar = document.getElementById('ibar'), ihGo = document.getElementById('ihelpGo'), iArrow = document.getElementById('iArrow');
+  var ibar = document.getElementById('ibar'), ihGo = document.getElementById('ihelpGo'), arwUp = document.getElementById('iArwUp'), arwDn = document.getElementById('iArwDn'),
+      crios = /CriOS/.test(ua), iosOther = /FxiOS|EdgiOS|OPiOS|YaBrowser|DuckDuckGo/.test(ua);
   var KUR = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '') + '?kur=1', TO_CHROME = 'intent://' + KUR.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
   var IC = {
     more: '<span class="icn"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>',
@@ -819,7 +824,7 @@ dialog[open]::backdrop{animation:bdIn .3s ease}
     installHelp();
   }
   function installHelp(){
-    var T = 'Ana ekrana ekle', intro = 'Sayfa telefonunuzda uygulama gibi açılır, internet olmadan da çalışır.', steps, go = null, arrow = '';
+    var T = 'Ana ekrana ekle', intro = 'Sayfa telefonunuzda uygulama gibi açılır, internet olmadan da çalışır.', steps, go = null, arw = null;
     if (inApp && ios) {
       T = 'Önce Safari’de açın'; intro = 'Instagram ya da Facebook içinden ana ekrana eklenemiyor. Sayfa Safari’de açılınca oradan eklersiniz.';
       go = {t: 'Safari’de aç', href: 'x-safari-' + KUR};
@@ -829,13 +834,24 @@ dialog[open]::backdrop{animation:bdIn .3s ease}
       go = {t: 'Chrome’da aç', href: TO_CHROME};
       steps = ['<b>Chrome’da aç</b>’a dokunun', 'Chrome’da açılınca altta <b>Ekle</b>’ye dokunun'];
     } else if (ios && ipad) {
-      steps = ['Sağ üstteki ' + IC.share + ' <b>Paylaş</b>’a dokunun', IC.add + ' <b>Ana Ekrana Ekle</b>’yi seçin', 'Sağ üstte <b>Ekle</b>’ye dokunun']; arrow = 'up r';
+      steps = ['Sağ üstteki ' + IC.share + ' <b>Paylaş</b>’a dokunun', IC.add + ' <b>Ana Ekrana Ekle</b>’yi seçin', 'Sağ üstte <b>Ekle</b>’ye dokunun'];
+      arw = {up: 1, at: 'r', l: 'Yukarıdaki ' + IC.share + ' simgesi'};
+    } else if (ios && crios) {
+      steps = ['Adres çubuğundaki ' + IC.share + ' <b>Paylaş</b>’a dokunun', IC.add + ' <b>Ana Ekrana Ekle</b>’yi seçin', '<b>Ekle</b>’ye dokunun'];
+      arw = {up: 1, at: 'r', l: 'Yukarıdaki ' + IC.share + ' simgesi'};
+      go = {t: 'Ya da Safari’de aç', href: 'x-safari-' + KUR, sec: true};
+    } else if (ios && iosOther) {
+      steps = ['Tarayıcınızın ' + IC.share + ' <b>Paylaş</b> menüsünü açın', IC.add + ' <b>Ana Ekrana Ekle</b>’yi seçin', '<b>Ekle</b>’ye dokunun'];
+      go = {t: 'Safari’de aç', href: 'x-safari-' + KUR, sec: true};
     } else if (ios && safariMajor >= 26) {
-      steps = ['Sağ alttaki ' + IC.more + ' simgesine dokunun', IC.share + ' <b>Paylaş</b>’a dokunun', IC.add + ' <b>Ana Ekrana Ekle</b>, sonra <b>Ekle</b>']; arrow = 'dn r';
+      steps = ['Sağ alttaki ' + IC.more + ' simgesine dokunun', IC.share + ' <b>Paylaş</b>’a dokunun', IC.add + ' <b>Ana Ekrana Ekle</b>, sonra <b>Ekle</b>'];
+      arw = {up: 0, at: 'r', l: 'Aşağıdaki ' + IC.more + ' simgesi'};
     } else if (ios) {
-      steps = ['Alttaki ' + IC.share + ' <b>Paylaş</b> simgesine dokunun', IC.add + ' <b>Ana Ekrana Ekle</b>’yi seçin', 'Sağ üstte <b>Ekle</b>’ye dokunun']; arrow = 'dn c';
+      steps = ['Alttaki ' + IC.share + ' <b>Paylaş</b> simgesine dokunun', IC.add + ' <b>Ana Ekrana Ekle</b>’yi seçin', 'Sağ üstte <b>Ekle</b>’ye dokunun'];
+      arw = {up: 0, at: 'c', l: 'Aşağıdaki ' + IC.share + ' simgesi'};
     } else if (android) {
-      steps = ['Sağ üstteki ' + IC.kebab + ' menüye dokunun', '<b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>', '<b>Yükle</b>’ye dokunun']; arrow = 'up r';
+      steps = ['Sağ üstteki ' + IC.kebab + ' menüye dokunun', '<b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>', '<b>Yükle</b>’ye dokunun'];
+      arw = {up: 1, at: 'r', l: 'Yukarıdaki ' + IC.kebab + ' menü'};
       go = {t: 'WhatsApp içinden açtıysanız: Chrome’da aç', href: TO_CHROME, sec: true};
     } else {
       intro = 'Sayfa bilgisayarınızda ayrı bir pencerede, uygulama gibi açılır.';
@@ -848,8 +864,11 @@ dialog[open]::backdrop{animation:bdIn .3s ease}
     document.getElementById('ihelpL').innerHTML = steps.map(function(s){ return '<li><span>' + s + '</span></li>'; }).join('');
     ihGo.hidden = !go;
     if (go) { ihGo.textContent = go.t; ihGo.href = go.href; ihGo.className = 'btn igo' + (go.sec ? ' sec' : ''); }
-    ihelp.classList.toggle('top', /dn/.test(arrow));
-    iArrow.hidden = !arrow; iArrow.setAttribute('class', 'iarrow ' + arrow);
+    // the arrow sits inside the card, at the edge nearest the browser's own button: the card goes to the bottom of the
+    // screen when that button is below the page (Safari on iPhone), to the top when it is above (Chrome, iPad)
+    [arwUp, arwDn].forEach(function(el){ el.hidden = true; });
+    ihelp.classList.toggle('top', !!(arw && arw.up));
+    if (arw) { var el = arw.up ? arwUp : arwDn; el.className = 'iarw ' + (arw.up ? 'up ' : 'dn ') + arw.at; el.querySelector('.iarl').innerHTML = arw.l; el.hidden = false; }
     hideBar();
     if (ihelp.showModal) ihelp.showModal(); else ihelp.setAttribute('open', '');
   }
