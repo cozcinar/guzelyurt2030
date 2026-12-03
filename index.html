@@ -781,12 +781,12 @@ dialog[open]::backdrop{animation:bdIn .3s ease}
   // phone's own share menu. The page and every candidate have their own link, preview, story images and QR code.
   var shs = document.getElementById('shs'), shareCtx = null;
   var MAINSHARE = {url: BASE, text: SHARE, title: 'Mahmut ÖZÇINAR · Hedef Güzelyurt 2030', img: 'og.jpg', qr: 'qr/ana.svg',
-    video: {src: 'video/hikaye/ana.mp4', poster: 'story/ana_kapak.jpg', name: 'hedef-guzelyurt-2030.mp4'}};
+    video: {src: 'video/hikaye/ana.mp4', poster: 'video/hikaye/ana.jpg', name: 'hedef-guzelyurt-2030.mp4'}};
   function candShare(b){
     var n = ('0' + b.dataset.n).slice(-2), name = b.dataset.name;
     return {url: BASE + 'aday/' + b.dataset.slug + '/', title: name + ' · Meclis Üyesi Adayı',
       text: name + ' · Güzelyurt Belediye Meclis Üyesi Adayı · Hedef Güzelyurt 2030', img: 'og/aday_' + n + '.jpg', qr: 'qr/aday_' + n + '.svg',
-      video: {src: 'video/hikaye/aday_' + n + '.mp4', poster: 'story/aday_' + n + '.jpg', name: 'hedef-guzelyurt-2030-' + b.dataset.slug + '.mp4'}};
+      video: {src: 'video/hikaye/aday_' + n + '.mp4', poster: 'video/hikaye/aday_' + n + '.jpg', name: 'hedef-guzelyurt-2030-' + b.dataset.slug + '.mp4'}};
   }
   function bare(u){ return u.replace(/^https?:\/\//, '').replace(/\/$/, ''); }
   function panel(p){
@@ -840,11 +840,11 @@ dialog[open]::backdrop{animation:bdIn .3s ease}
   var phone = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
   var VTXT = {
     ig: {h: 'Instagram hikâyesi', go: 'Instagram’da paylaş', steps: canVid
-      ? ['Telefonun paylaşım menüsü açılır: <b>Instagram</b>, sonra <b>Hikâye</b>', 'Üstteki <b>çıkartma</b> simgesi, sonra <b>Bağlantı</b>', '<b>Yapıştırın</b>: bağlantıyı biz kopyaladık']
-      : ['Video telefonunuza iner; Instagram’da <b>Hikâye</b> olarak paylaşın', '<b>Çıkartma</b> simgesi, sonra <b>Bağlantı</b>', '<b>Yapıştırın</b>: bağlantıyı biz kopyaladık']},
+      ? ['Telefonun paylaşım menüsü açılır: <b>Instagram</b>, sonra <b>Hikâye</b>', 'Üstteki <b>çıkartma</b> simgesi, sonra <b>Bağlantı</b>: <b>yapıştırın</b>, biz kopyaladık', 'Çıkartmayı videodaki bağlantının <b>üstüne</b> koyun']
+      : ['Video telefonunuza iner; Instagram’da <b>Hikâye</b> olarak paylaşın', '<b>Çıkartma</b> simgesi, sonra <b>Bağlantı</b>: <b>yapıştırın</b>, biz kopyaladık', 'Çıkartmayı videodaki bağlantının <b>üstüne</b> koyun']},
     fb: {h: 'Facebook', go: 'Facebook’ta paylaş', steps: canVid
-      ? ['Telefonun paylaşım menüsü açılır: <b>Facebook</b>', 'Hikâyede: <b>çıkartma</b>, sonra <b>Bağlantı</b>', 'Gönderide: bağlantıyı yazıya <b>yapıştırın</b>']
-      : ['Video telefonunuza iner; Facebook’ta <b>Hikâye</b> ya da <b>Gönderi</b> yapın', 'Hikâyede: <b>çıkartma</b>, sonra <b>Bağlantı</b>', 'Gönderide: bağlantıyı yazıya <b>yapıştırın</b>']}
+      ? ['Telefonun paylaşım menüsü açılır: <b>Facebook</b>', 'Hikâyede: <b>çıkartma</b>, sonra <b>Bağlantı</b>: yapıştırıp videodaki bağlantının üstüne koyun', 'Gönderide: bağlantıyı yazıya <b>yapıştırın</b>']
+      : ['Video telefonunuza iner; Facebook’ta <b>Hikâye</b> ya da <b>Gönderi</b> yapın', 'Hikâyede: <b>çıkartma</b>, sonra <b>Bağlantı</b>: yapıştırıp videodaki bağlantının üstüne koyun', 'Gönderide: bağlantıyı yazıya <b>yapıştırın</b>']}
   };
   function vStop(){ if (vPrev && !vPrev.paused) vPrev.pause(); }
   function fetchVid(v){
