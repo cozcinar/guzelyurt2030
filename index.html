@@ -85,6 +85,19 @@ h2.o{color:var(--o)}
 .promise span{display:block;margin-top:8px;font:700 16px/1.2 'Barlow Semi Condensed'}
 .promise small{font:500 13.5px/1.3 'Barlow';color:#555}
 .pillars{display:grid;gap:14px;margin-top:22px}
+.fbv{margin-top:28px}
+.fbh{margin:0 0 12px;font:800 21px/1.1 'Barlow Semi Condensed';letter-spacing:.03em;text-transform:uppercase;color:var(--navy)}
+.fbrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,80%);gap:12px;margin:0 -18px;padding:2px 18px 10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;scrollbar-width:none}
+.fbrow::-webkit-scrollbar{display:none}
+@media (min-width:720px){.fbrow{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin:0;padding:0;overflow:visible}}
+.fbc{display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 6px 18px rgba(20,30,60,.08);text-align:left;color:inherit;scroll-snap-align:start}
+.fbp{position:relative;display:block;aspect-ratio:16/9;background:#111}
+.fbp img{display:block;width:100%;height:100%;object-fit:cover}
+.fbp svg{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;padding:16px 14px 16px 19px;border-radius:50%;background:var(--o);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.fbp em{position:absolute;right:8px;bottom:8px;padding:4px 7px;border-radius:6px;background:rgba(0,0,0,.72);color:#fff;font:700 13px/1 'Barlow';font-style:normal}
+.fbt{display:block;padding:11px 13px 13px}
+.fbt b{display:block;font:800 17.5px/1.2 'Barlow Semi Condensed';color:var(--ink)}
+.fbt i{display:block;margin-top:4px;font:500 13.5px/1.2 'Barlow';font-style:normal;color:#6a6d74}
 .pillar{display:grid;grid-template-columns:38% 1fr;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(20,30,60,.07)}
 .pph{position:relative}
 .pph img{width:100%;height:100%;object-fit:cover;border-right:5px solid var(--c)}
@@ -213,6 +226,8 @@ dialog::backdrop{background:rgba(8,12,20,.82)}
 .dlg .media{position:relative;background:#000}
 .dlg .media img{width:100%;height:auto}
 .dlg .media video{width:100%;max-height:78dvh;display:block;background:#000;margin:0 auto}
+.dlg .media .fbf{position:relative;width:100%;aspect-ratio:16/9;max-height:78dvh;background:#000}
+.dlg .media .fbf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .dlg .cap{padding:14px 16px 18px}
 .dlg .cap b{display:block;font:800 20px/1.15 'Barlow Semi Condensed';letter-spacing:.02em}
 .dlg .cap i{display:block;font-style:normal;font:500 15px/1.35 'Barlow';opacity:.9;margin-top:6px}
@@ -418,6 +433,7 @@ dialog[open]::backdrop{animation:bdIn .3s ease}
   <div class="promise"><q>Bizim için 2030 bir tarih değil, geleceğe verdiğimiz bir sözdür.</q><span>Mahmut ÖZÇINAR</span><small>Güzelyurt UBP Belediye Başkan Adayı</small></div>
   <button class="vbtn" data-video="06"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span><b>Videoyu izle</b><i>28 yıllık görev, Hedef 2030 Güzelyurt</i></span></button>
   <div class="pillars"><article class="pillar" style="--c:#F35E19"><div class="pph"><img src="img/v_enerji.jpg" width="648" height="521" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_enerji.png" alt=""></div><h3>YENİLENEBİLİR ENERJİ</h3><p>Güneş başta olmak üzere yenilenebilir enerji kaynaklarının kullanımını artırarak enerji verimliliğini yükseltmek.</p></div></article><article class="pillar" style="--c:#00ADEF"><div class="pph"><img src="img/v_su.jpg" width="653" height="517" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_su.png" alt=""></div><h3>SUYU KORUYAN GÜZELYURT</h3><p>Su kaynaklarımızı koruyacak, su tasarrufunu yaygınlaştıracak ve atık suların arıtılarak yeniden değerlendirilmesini sağlayacak projeleri geliştirmek.</p></div></article><article class="pillar" style="--c:#80CC28"><div class="pph"><img src="img/v_atik.jpg" width="653" height="515" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_atik.png" alt=""></div><h3>SIFIR ATIK VE GERİ DÖNÜŞÜM</h3><p>Atıkların kaynağında ayrıştırıldığı, geri dönüşümün günlük yaşamın bir parçası haline geldiği bir şehir hedeflemek.</p></div></article><article class="pillar" style="--c:#F1471D"><div class="pph"><img src="img/v_ulasim.jpg" width="648" height="521" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_ulasim.png" alt=""></div><h3>ULAŞILABİLİR VE GÜVENLİ GÜZELYURT</h3><p>Yol, kaldırım, ulaşım, otopark ve kent altyapısını çağdaş standartlara taşımak; güvenli ve erişilebilir yaşam alanlarını artırmak.</p></div></article><article class="pillar" style="--c:#42B23C"><div class="pph"><img src="img/v_yesil.jpg" width="653" height="517" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_yesil.png" alt=""></div><h3>YEŞİL VE SÜRDÜRÜLEBİLİR GÜZELYURT</h3><p>Yeşil alanları artırmak, iklim değişikliğine karşı dirençli bir kent oluşturmak ve çevre bilincini toplumun tüm kesimlerine yaymak.</p></div></article><article class="pillar" style="--c:#183C6C"><div class="pph"><img src="img/v_ortak.jpg" width="653" height="521" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_ortak.png" alt=""></div><h3>ORTAK AKILLA YÖNETİLEN GÜZELYURT</h3><p>Vatandaşın karar alma süreçlerine katıldığı, şeffaf, hesap verebilir ve yenilikçi bir belediyecilik anlayışını güçlendirmek.</p></div></article><article class="pillar" style="--c:#EC008C"><div class="pph"><img src="img/v_dijital.jpg" width="657" height="518" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_dijital.png" alt=""></div><h3>AKILLI VE DİJİTAL BELEDİYECİLİK</h3><p>Teknolojiyi hizmetlerin merkezine taşıyarak e-belediyecilik, dijital hizmetler ve akıllı şehir uygulamalarını geliştirmek.</p></div></article><article class="pillar" style="--c:#A7A5A6"><div class="pph"><img src="img/v_ureten.jpg" width="657" height="525" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_ureten.png" alt=""></div><h3>ÜRETEN VE GÜÇLENEN GÜZELYURT</h3><p>Tarım, narenciye, turizm, ticaret ve yerel üretimi destekleyerek ekonomik canlılığı artırmak; Güzelyurt&#x27;un marka değerini yükseltmek.</p></div></article><article class="pillar" style="--c:#094270"><div class="pph"><img src="img/v_insan.jpg" width="656" height="526" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_insan.png" alt=""></div><h3>İNSAN ODAKLI GÜZELYURT</h3><p>Çocukların, gençlerin, kadınların, yaşlıların ve engelli bireylerin şehir yaşamına eşit ve aktif biçimde katılabildiği sosyal bir kent oluşturmak.</p></div></article><article class="pillar" style="--c:#F4702D"><div class="pph"><img src="img/v_kultur.jpg" width="652" height="521" alt="" loading="lazy" decoding="async"></div><div class="ptx"><div class="pic"><img src="img/i_kultur.png" alt=""></div><h3>KÜLTÜR VE TARİHİNİ KORUYAN GÜZELYURT</h3><p>Güzelyurt&#x27;un tarihi, kültürel ve doğal değerlerini koruyarak bunları turizm ve kent yaşamının önemli bir parçası haline getirmek.</p></div></article></div>
+  <div class="fbv"><h3 class="fbh">Hedef 2030 videoları</h3><div class="fbrow"><button class="fbc" type="button" data-fb="https://www.facebook.com/reel/1230355925995531/" data-title="Sağlıklı ve kaliteli bir yaşam için"><span class="fbp"><img src="video/fb_spor.jpg" width="960" height="540" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><em>1:21</em></span><span class="fbt"><b>Sağlıklı ve kaliteli bir yaşam için</b><i>GAK TV Haber · Facebook</i></span></button><button class="fbc" type="button" data-fb="https://www.facebook.com/reel/1188125710568606/" data-title="Kişisel bakım ve sosyal aktivite ile mutlu yaşam"><span class="fbp"><img src="video/fb_bakim.jpg" width="960" height="540" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><em>0:47</em></span><span class="fbt"><b>Kişisel bakım ve sosyal aktivite ile mutlu yaşam</b><i>GAK TV Haber · Facebook</i></span></button></div></div>
 </section>
 
 <section id="tamamlanan">
@@ -566,7 +582,10 @@ dialog[open]::backdrop{animation:bdIn .3s ease}
     box.animate([{transformOrigin: '0 0', transform: 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px) scale(' + (a.width / b.width) + ')', opacity: .35},
                  {transformOrigin: '0 0', transform: 'none', opacity: 1}], {duration: 420, easing: 'cubic-bezier(.2,.9,.25,1)'});
   }
-  function stop(){ var v = media.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } }
+  function stop(){
+    var v = media.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
+    media.querySelectorAll('iframe').forEach(function(f){ f.remove(); });
+  }
   function shut(){ if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
   function closeDlg(){
     stop(); resumeSong();
@@ -593,6 +612,18 @@ dialog[open]::backdrop{animation:bdIn .3s ease}
   document.querySelectorAll('.vbtn[data-video]').forEach(function(b){
     b.addEventListener('click', function(){ playVideo(b.dataset.video, '', b); });
   });
+  // Hedef 2030 videos on Facebook: Facebook's own player, loaded only on a tap (nothing from Facebook loads before),
+  // with the song paused while it is open
+  function playFb(b){
+    stop(); pauseSongForVideo(); loopOff();
+    var w = Math.round(Math.min(innerWidth, 960)), h = Math.round(w * 9 / 16);
+    media.innerHTML = '<div class="fbf"><iframe src="https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(b.dataset.fb) +
+      '&show_text=false&autoplay=true&width=' + w + '&height=' + h + '" title="' + esc(b.dataset.title) +
+      '" allow="autoplay; encrypted-media; picture-in-picture; web-share; clipboard-write" allowfullscreen></iframe></div>';
+    cap.innerHTML = '<b>' + esc(b.dataset.title) + '</b><i>GAK TV Haber · Facebook</i>';
+    if (!dlg.open) openDlg(b.querySelector('.fbp') || b);
+  }
+  document.querySelectorAll('.fbc[data-fb]').forEach(function(b){ b.addEventListener('click', function(){ playFb(b); }); });
   document.querySelectorAll('.tile').forEach(function(t){
     t.addEventListener('click', function(){
       var d = t.dataset;
@@ -635,8 +666,8 @@ dialog[open]::backdrop{animation:bdIn .3s ease}
   function setMusic(on, keep){ musicOn = on; resumeAfter = false; if (keep !== false) remember(!on); if (on) playSong(); else { disarm(); song.pause(); } sync(); }
   function firstTap(e){
     if (!armed || !musicOn || !song.paused) return;
-    if (dlg.open && media.querySelector('video')) return;
-    if (e.target.closest && e.target.closest('#musBtn, #songPlay, a[target="_blank"], a[download], .cshare, a[data-act], #shareBtn, #shs, [data-to], #ibar, #ihelp')) return;
+    if (dlg.open && media.querySelector('video, iframe')) return;
+    if (e.target.closest && e.target.closest('#musBtn, #songPlay, a[target="_blank"], a[download], .cshare, a[data-act], #shareBtn, #shs, [data-to], #ibar, #ihelp, .fbc')) return;
     playSong();
   }
   function pauseSongForVideo(){
@@ -748,7 +779,7 @@ dialog[open]::backdrop{animation:bdIn .3s ease}
   }
   if (!calm) {
     var ro = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }); }, {rootMargin: '0px 0px -6% 0px', threshold: 0.06});
-    document.querySelectorAll('main .kick, main h2, .lead, .goal, .promise, .letter, .pillar, .tile, .cand, .mayor, .song, .endorse, main .nl, .stats, .fcard, main .vbtn, main .note, .cta').forEach(function(el){
+    document.querySelectorAll('main .kick, main h2, .lead, .goal, .promise, .letter, .pillar, .tile, .cand, .mayor, .song, .endorse, main .nl, .stats, .fcard, main .vbtn, main .note, .cta, .fbv').forEach(function(el){
       el.classList.add('rv');
       var p = el.parentElement;
       if (p && /\b(grid|cands)\b/.test(p.className)) el.style.transitionDelay = (Array.prototype.indexOf.call(p.children, el) % 2) * 80 + 'ms';
